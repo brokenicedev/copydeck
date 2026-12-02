@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>CAP</title>
-    <link>https://github.com/brokenicedev/cap</link>
-    <description>CAP — aggiornamenti (Sparkle)</description>
+    <title>CopyDeck</title>
+    <link>https://github.com/brokenicedev/copydeck</link>
+    <description>CopyDeck — aggiornamenti (Sparkle)</description>
     <language>it</language>
     <!--
-      Feed letto dall'app: https://raw.githubusercontent.com/brokenicedev/cap/main/appcast.xml
+      Feed letto dall'app: https://raw.githubusercontent.com/brokenicedev/copydeck/main/appcast.xml
       Gli <item> vengono aggiunti da Scripts/release-dmg.sh (il più recente in alto).
       I DMG sono allegati alle GitHub Releases.
     -->

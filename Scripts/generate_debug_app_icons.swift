@@ -3,8 +3,8 @@ import AppKit
 import Foundation
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-let sourceDir = root.appendingPathComponent("CAP/Assets.xcassets/AppIcon.appiconset")
-let destDir = root.appendingPathComponent("CAP/Assets.xcassets/AppIcon-Debug.appiconset")
+let sourceDir = root.appendingPathComponent("CopyDeck/Assets.xcassets/AppIcon.appiconset")
+let destDir = root.appendingPathComponent("CopyDeck/Assets.xcassets/AppIcon-Debug.appiconset")
 
 func addYellowBar(to image: NSImage) -> NSImage {
     let size = image.size

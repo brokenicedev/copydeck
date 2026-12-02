@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="docs/assets/logo.png" alt="CAP logo" width="160" height="160" />
+<img src="docs/assets/logo.png" alt="CopyDeck logo" width="160" height="160" />
 
-# CAP
+# CopyDeck
 
-**Copy And Paste** — clipboard manager open source per la menu bar di macOS.
+Clipboard manager open source per la menu bar di macOS.
 
 Cronologia degli appunti, gruppi personalizzati e incolla rapido nell'app che stavi usando.
 
 [![macOS](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](#requisiti)
 [![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](https://swift.org)
 [![Xcode](https://img.shields.io/badge/Xcode-15%2B-147EFB?logo=xcode&logoColor=white)](https://developer.apple.com/xcode/)
-[![Version](https://img.shields.io/badge/versione-0.1.0-blue)](docs/ROADMAP.md)
+[![Version](https://img.shields.io/badge/versione-0.3.0-blue)](docs/ROADMAP.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contribuire)
 
 [Funzionalità](#funzionalità) · [Installazione](#installazione) · [Uso](#uso) · [Sviluppo](#sviluppo) · [Roadmap](docs/ROADMAP.md) · [Contribuire](#contribuire)
@@ -25,7 +25,7 @@ Cronologia degli appunti, gruppi personalizzati e incolla rapido nell'app che st
 - 📋 **Cronologia appunti** — tutto ciò che copi viene salvato in locale (SQLite)
 - 🗂️ **Gruppi personalizzati** — organizza i clip con nome e colore, accessibili con **⌘1 … ⌘9**
 - ⚡ **Incolla rapido** — un click o **Invio** e il contenuto viene incollato nell'app precedente
-- 🪟 **Pannello flottante** — **⌘⇧V** apre CAP vicino al cursore, ovunque tu sia
+- 🪟 **Pannello flottante** — **⌘⇧V** apre CopyDeck vicino al cursore, ovunque tu sia
 - 🔍 **Ricerca** e preferiti nella cronologia generale
 - 🚀 **Avvio al login** e limite di cronologia configurabile
 - 🔒 **Privacy first** — nessun cloud, nessun tracking: i dati restano sul tuo Mac
@@ -41,27 +41,27 @@ Cronologia degli appunti, gruppi personalizzati e incolla rapido nell'app che st
 
 ### Download (consigliato)
 
-1. Scarica l'ultimo **`CAP-x.y.z.dmg`** dalle [Releases](https://github.com/brokenicedev/cap/releases/latest)
-2. Apri il DMG e trascina **CAP** in **Applicazioni**
-3. Avvia CAP: l'icona compare nella menu bar
+1. Scarica l'ultimo **`CopyDeck-x.y.z.dmg`** dalle [Releases](https://github.com/brokenicedev/copydeck/releases/latest)
+2. Apri il DMG e trascina **CopyDeck** in **Applicazioni**
+3. Avvia CopyDeck: l'icona compare nella menu bar
 
 L'app è firmata e notarizzata da Apple. Gli **aggiornamenti** arrivano direttamente nell'app (via [Sparkle](https://sparkle-project.org)): controllo automatico in background, oppure **click destro sull'icona → Controlla aggiornamenti…**
 
 ### Da sorgente
 
 ```bash
-git clone https://github.com/brokenicedev/cap.git
-cd cap
+git clone https://github.com/brokenicedev/copydeck.git
+cd copydeck
 ./release.sh
 ```
 
-`release.sh` compila in **Release** e installa l'app in `/Applications/CAP.app`.
+`release.sh` compila in **Release** e installa l'app in `/Applications/CopyDeck.app`.
 
 ### Permessi
 
-Al primo avvio concedi a CAP l'accesso in **Impostazioni di Sistema → Privacy e sicurezza → Accessibilità**: serve per simulare **⌘V** e incollare nell'app precedente.
+Al primo avvio concedi a CopyDeck l'accesso in **Impostazioni di Sistema → Privacy e sicurezza → Accessibilità**: serve per simulare **⌘V** e incollare nell'app precedente.
 
-> **Aggiornamento da build precedenti** (`com.francesco.CAP` o `com.francesco.CopyAndPaste`) — cronologia e preferenze vengono migrate automaticamente al primo avvio. Va però riattivato il toggle in **Accessibilità** per la nuova app (ed eventualmente **Avvio al login** nelle impostazioni).
+> **Aggiornamento da CAP o build precedenti** (`brokenice.it.cap`, `com.francesco.CAP`, `com.francesco.CopyAndPaste`) — cronologia e preferenze vengono migrate automaticamente al primo avvio. Va però riattivato il toggle in **Accessibilità** per la nuova app (ed eventualmente **Avvio al login** nelle impostazioni).
 
 ## Uso
 
@@ -84,24 +84,24 @@ Da **Impostazioni** puoi creare gruppi (nome e colore), impostare il limite dell
 ./dev.sh
 ```
 
-Chiude eventuali istanze in esecuzione, compila in **Debug** e avvia **CAP Debug** da `build/DerivedData/`.
-In alternativa apri `CAP.xcodeproj` in Xcode e premi **Run**.
+Chiude eventuali istanze in esecuzione, compila in **Debug** e avvia **CopyDeck Debug** da `build/DerivedData/`.
+In alternativa apri `CopyDeck.xcodeproj` in Xcode e premi **Run**.
 
-> La build Debug si chiama **CAP Debug** e ha una **barra gialla** sull'icona, così non la confondi con quella installata.
+> La build Debug si chiama **CopyDeck Debug** e ha una **barra gialla** sull'icona, così non la confondi con quella installata.
 
 ### Struttura del progetto
 
 ```text
-cap/
-├── CAP.xcodeproj
-├── CAP/                 # sorgenti Swift
+copydeck/
+├── CopyDeck.xcodeproj
+├── CopyDeck/            # sorgenti Swift
 │   ├── App/
 │   ├── Models/
 │   ├── Services/
 │   ├── Controllers/
 │   ├── Views/
 │   ├── Utilities/
-│   └── Assets.xcassets, Info.plist, CAP.entitlements
+│   └── Assets.xcassets, Info.plist, CopyDeck.entitlements
 ├── Scripts/
 │   ├── release-dmg.sh   # DMG firmato + notarizzato + appcast Sparkle
 │   └── bump-version.sh  # versione / numero di build
@@ -114,8 +114,8 @@ cap/
 
 | | |
 |---|---|
-| Bundle ID | `brokenice.it.cap` |
-| Dati utente | `~/Library/Application Support/CAP/` |
+| Bundle ID | `brokenice.it.copydeck` |
+| Dati utente | `~/Library/Application Support/CopyDeck/` |
 | Architettura | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Rilasci e aggiornamenti | [docs/RELEASING.md](docs/RELEASING.md) |
 
@@ -134,7 +134,7 @@ I contributi sono benvenuti! 🎉
 4. Push sul branch: `git push origin feature/nome-feature`
 5. Apri una Pull Request
 
-Per bug o idee apri una [issue](https://github.com/brokenicedev/cap/issues).
+Per bug o idee apri una [issue](https://github.com/brokenicedev/copydeck/issues).
 
 ---
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Genera (o rilegge) le chiavi EdDSA di Sparkle per CAP — una tantum.
+# Genera (o rilegge) le chiavi EdDSA di Sparkle per CopyDeck — una tantum.
 #   Private key → Portachiavi macOS (account: cap) + backup in secrets/sparkle/ (gitignored)
-#   Public key  → CAP/Info.plist (SUPublicEDKey), aggiornata automaticamente
+#   Public key  → CopyDeck/Info.plist (SUPublicEDKey), aggiornata automaticamente
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -26,8 +26,8 @@ fi
 PUB="$("$GENERATE_KEYS" --account "$SPARKLE_ACCOUNT" -p)"
 printf '%s\n' "$PUB" >"$KEYS_DIR/ed25519-pub.txt"
 
-/usr/libexec/PlistBuddy -c "Set :SUPublicEDKey $PUB" "$ROOT/CAP/Info.plist"
-echo "→ SUPublicEDKey in CAP/Info.plist: $PUB"
+/usr/libexec/PlistBuddy -c "Set :SUPublicEDKey $PUB" "$ROOT/CopyDeck/Info.plist"
+echo "→ SUPublicEDKey in CopyDeck/Info.plist: $PUB"
 echo
 echo "Conserva una copia di secrets/sparkle/ed25519-priv.key in un posto sicuro:"
 echo "senza questa chiave non potrai più pubblicare aggiornamenti per le installazioni esistenti."
