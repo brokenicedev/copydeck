@@ -11,7 +11,7 @@ sparkle_tool() {
   local candidate
   for candidate in \
     "$root/build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/$name" \
-    $(find "$HOME/Library/Developer/Xcode/DerivedData"/CAP-*/SourcePackages/artifacts/sparkle/Sparkle/bin/"$name" -type f 2>/dev/null | head -1); do
+    $(find "$HOME/Library/Developer/Xcode/DerivedData"/CopyDeck-*/SourcePackages/artifacts/sparkle/Sparkle/bin/"$name" -type f 2>/dev/null | head -1); do
     if [[ -x "$candidate" ]]; then
       echo "$candidate"
       return 0
@@ -26,8 +26,8 @@ sparkle_tool() {
   if [[ ! -d "$root/build/DerivedData/SourcePackages" ]]; then
     echo "→ Risolvo i pacchetti Swift (Sparkle)…" >&2
     xcodebuild -resolvePackageDependencies \
-      -project "$root/CAP.xcodeproj" \
-      -scheme CAP \
+      -project "$root/CopyDeck.xcodeproj" \
+      -scheme CopyDeck \
       -derivedDataPath "$root/build/DerivedData" >/dev/null
     if [[ -x "$root/build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/$name" ]]; then
       echo "$root/build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/$name"
@@ -35,6 +35,6 @@ sparkle_tool() {
     fi
   fi
 
-  echo "Tool Sparkle '$name' non trovato. Compila CAP una volta (./dev.sh) e riprova." >&2
+  echo "Tool Sparkle '$name' non trovato. Compila CopyDeck una volta (./dev.sh) e riprova." >&2
   return 1
 }

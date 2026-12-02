@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Release di CAP → firma Developer ID → notarizzazione → DMG → firma Sparkle → appcast.xml.
+# Build Release di CopyDeck → firma Developer ID → notarizzazione → DMG → firma Sparkle → appcast.xml.
 #
 # Prerequisiti (una tantum):
 #   brew install create-dmg
@@ -15,19 +15,19 @@
 #   ./Scripts/release-dmg.sh --notes-file notes.md --publish
 #
 #   # Oppure archive + notarizzazione da Xcode (Organizer → Distribute App → Direct Distribution → Export):
-#   ./Scripts/release-dmg.sh --app ~/Desktop/CAP/CAP.app --notes "…" --publish
+#   ./Scripts/release-dmg.sh --app ~/Desktop/CopyDeck/CopyDeck.app --notes "…" --publish
 #
 # Opzioni:
 #   --notes "testo"      note di rilascio (appcast + GitHub Release)
 #   --notes-file FILE    note di rilascio da file (Markdown/testo)
 #   --publish            crea la GitHub Release vX.Y.Z con il DMG, poi commit + push di appcast.xml
 #   --skip-notarize      solo per test locali: niente notarizzazione né appcast
-#   --skip-build         riusa dist/CAP.app già presente
-#   --app PATH           usa un CAP.app già notarizzato da Xcode (niente build né notarytool)
+#   --skip-build         riusa dist/CopyDeck.app già presente
+#   --app PATH           usa un CopyDeck.app già notarizzato da Xcode (niente build né notarytool)
 #
 # Output:
-#   dist/CAP.app
-#   dist/CAP-<versione>.dmg
+#   dist/CopyDeck.app
+#   dist/CopyDeck-<versione>.dmg
 #   appcast.xml (nuovo <item> in cima)
 
 set -euo pipefail
@@ -36,15 +36,15 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=Scripts/sparkle-tools.sh
 source "$ROOT/Scripts/sparkle-tools.sh"
 
-PROJECT="$ROOT/CAP.xcodeproj"
-SCHEME="CAP"
+PROJECT="$ROOT/CopyDeck.xcodeproj"
+SCHEME="CopyDeck"
 BUILD_DIR="$ROOT/build/release"
-ARCHIVE_PATH="$BUILD_DIR/CAP.xcarchive"
+ARCHIVE_PATH="$BUILD_DIR/CopyDeck.xcarchive"
 EXPORT_PATH="$BUILD_DIR/export"
 DIST_DIR="$ROOT/dist"
-APP_NAME="CAP.app"
+APP_NAME="CopyDeck.app"
 APPCAST_PATH="$ROOT/appcast.xml"
-GITHUB_REPO="brokenicedev/cap"
+GITHUB_REPO="brokenicedev/copydeck"
 NOTARY_PROFILE="${NOTARY_KEYCHAIN_PROFILE:-cap-notary}"
 SPARKLE_KEY_FILE="${SPARKLE_KEY_FILE:-$ROOT/secrets/sparkle/ed25519-priv.key}"
 
@@ -58,7 +58,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --skip-build) SKIP_BUILD=1 ;;
     --skip-notarize) SKIP_NOTARIZE=1 ;;
-    --app) XCODE_APP="${2:?--app richiede il percorso di CAP.app}"; shift ;;
+    --app) XCODE_APP="${2:?--app richiede il percorso di CopyDeck.app}"; shift ;;
     --publish) PUBLISH=1 ;;
     --notes) NOTES="${2:?--notes richiede un testo}"; shift ;;
     --notes-file) NOTES="$(cat "${2:?--notes-file richiede un percorso}")"; shift ;;
@@ -101,11 +101,11 @@ else
 fi
 TEAM_ID="$(build_setting DEVELOPMENT_TEAM)"
 MIN_OS="$(build_setting MACOSX_DEPLOYMENT_TARGET)"
-DMG_NAME="CAP-${VERSION}.dmg"
+DMG_NAME="CopyDeck-${VERSION}.dmg"
 DMG_PATH="$DIST_DIR/$DMG_NAME"
 TAG="v${VERSION}"
 DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/releases/download/${TAG}/${DMG_NAME}"
-NOTES="${NOTES:-CAP ${VERSION}}"
+NOTES="${NOTES:-CopyDeck ${VERSION}}"
 
 if grep -q "<sparkle:version>${BUILD}</sparkle:version>" "$APPCAST_PATH"; then
   echo "La build $BUILD è già in appcast.xml. Esegui prima ./Scripts/bump-version.sh" >&2
@@ -162,7 +162,7 @@ EOF
   [[ -d "$app" ]] || { echo "App non trovata in $app" >&2; exit 1; }
 
   if [[ "$SKIP_NOTARIZE" -eq 0 ]]; then
-    local zip="$BUILD_DIR/CAP-${VERSION}.zip"
+    local zip="$BUILD_DIR/CopyDeck-${VERSION}.zip"
     ditto -c -k --keepParent "$app" "$zip"
     notarize "$zip"
     xcrun stapler staple "$app"
@@ -186,7 +186,7 @@ make_dmg() {
   fi
 
   create-dmg \
-    --volname "CAP" \
+    --volname "CopyDeck" \
     ${volicon[@]+"${volicon[@]}"} \
     --window-pos 200 120 \
     --window-size 600 380 \
@@ -257,15 +257,15 @@ PY
 
 publish() {
   echo "→ GitHub Release $TAG"
-  gh release create "$TAG" "$DMG_PATH" --repo "$GITHUB_REPO" --title "CAP $VERSION" --notes "$NOTES"
+  gh release create "$TAG" "$DMG_PATH" --repo "$GITHUB_REPO" --title "CopyDeck $VERSION" --notes "$NOTES"
 
   echo "→ Pubblico appcast.xml"
-  git -C "$ROOT" add appcast.xml CAP.xcodeproj/project.pbxproj
-  git -C "$ROOT" commit -m "Release CAP $VERSION"
+  git -C "$ROOT" add appcast.xml CopyDeck.xcodeproj/project.pbxproj
+  git -C "$ROOT" commit -m "Release CopyDeck $VERSION"
   git -C "$ROOT" push
 }
 
-echo "CAP $VERSION (build $BUILD)"
+echo "CopyDeck $VERSION (build $BUILD)"
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
   build_app
@@ -296,6 +296,6 @@ echo "  Appcast: $APPCAST_PATH"
 if [[ "$PUBLISH" -eq 0 ]]; then
   echo
   echo "Per pubblicare (in quest'ordine):"
-  echo "  1. gh release create $TAG \"$DMG_PATH\" --title \"CAP $VERSION\" --notes \"…\""
+  echo "  1. gh release create $TAG \"$DMG_PATH\" --title \"CopyDeck $VERSION\" --notes \"…\""
   echo "  2. git commit appcast.xml + push su main (gli utenti ricevono l'aggiornamento)"
 fi
