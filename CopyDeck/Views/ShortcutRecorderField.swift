@@ -1,4 +1,5 @@
 import AppKit
+import DeckLocalization
 import SwiftUI
 
 struct ShortcutRecorderField: View {

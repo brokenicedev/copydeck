@@ -1,3 +1,5 @@
+import AppKit
+import DeckDesign
 import SwiftUI
 
 @main
@@ -5,10 +7,13 @@ struct CopyDeckApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var appState = AppState()
 
-    /// Scene minima: le impostazioni si aprono solo da `SettingsWindowController`.
     var body: some Scene {
         Settings {
             EmptyView()
+        }
+        .commands {
+            CopyDeckSettingsCommands()
+            CopyDeckHelpCommands()
         }
     }
 }
@@ -19,8 +24,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Preferences.migrateFromLegacyBundleIfNeeded()
+        dismissStrayGuideWindows()
         Task { @MainActor [weak self] in
             self?.wireServices()
+        }
+    }
+
+    private func dismissStrayGuideWindows() {
+        for window in NSApp.windows where window.identifier?.rawValue == DeckGuide.windowID {
+            window.orderOut(nil)
         }
     }
 

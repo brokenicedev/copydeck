@@ -3,57 +3,63 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B001 /* CopyDeckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001; };
-		B002 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002; };
-		B003 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = F003; };
-		B004 /* ClippingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004; };
-		B005 /* PasteboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005; };
-		B006 /* ClippingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F006; };
-		B007 /* PasteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F007; };
-		B008 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F008; };
-		B009 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F009; };
-		B010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F010; };
-		B011 /* HistoryScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013; };
-		B012 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F014; };
-		B013 /* GlobalHotKeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F015; };
-		B014 /* HistoryPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F016; };
-		B016 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F018; };
-		B017 /* HistoryPanelMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F019; };
-		B018 /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F020; };
-		B019 /* ClippingThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = F021; };
-		B020 /* ClipboardGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022; };
-		B021 /* ClippingStore+Groups.swift in Sources */ = {isa = PBXBuildFile; fileRef = F023; };
-		B022 /* GroupsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F024; };
-		B023 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F025; };
-		B024 /* KeyablePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F026; };
-		B025 /* ScopeKeyboardShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F027; };
-		B026 /* ScopePickerMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = F028; };
-		B027 /* AppIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F029; };
-		B028 /* AccessibilityAuthorization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F030; };
-		B029 /* PasteTargetTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F031; };
-		B030 /* AccessibilityPaste.swift in Sources */ = {isa = PBXBuildFile; fileRef = F032; };
-		B031 /* BuildFlavor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F033; };
-		B032 /* MenuBarIconFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F034; };
-		B015 /* ClipboardPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F017; };
-		B033 /* HexColorParsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = F035; };
-		B034 /* GroupScopePickerPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F036; };
-		B035 /* FileClipboardPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F037; };
-		B036 /* UpdaterController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F038; };
-		B038 /* SecureInputProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = F039; };
-		B039 /* SensitiveContentHeuristics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F040; };
-		B040 /* SourceApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = F041; };
-		B041 /* ClippingRecord+Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = F042; };
-		B042 /* SourceAppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F043; };
-		B043 /* IgnoredAppsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F044; };
-		B044 /* KeyboardShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = F045; };
-		B045 /* ShortcutRecorderField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F046; };
-		B046 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F047; };
-		B047 /* ItalianStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F048; };
+		B001 /* CopyDeckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001 /* CopyDeckApp.swift */; };
+		B002 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002 /* AppState.swift */; };
+		B003 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = F003 /* Preferences.swift */; };
+		B004 /* ClippingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004 /* ClippingRecord.swift */; };
+		B005 /* PasteboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005 /* PasteboardMonitor.swift */; };
+		B006 /* ClippingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F006 /* ClippingStore.swift */; };
+		B007 /* PasteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F007 /* PasteService.swift */; };
+		B008 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F008 /* HistoryView.swift */; };
+		B009 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F009 /* PreferencesView.swift */; };
+		B010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F010 /* Assets.xcassets */; };
+		B011 /* HistoryScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013 /* HistoryScope.swift */; };
+		B012 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F014 /* AppCoordinator.swift */; };
+		B013 /* GlobalHotKeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F015 /* GlobalHotKeyService.swift */; };
+		B014 /* HistoryPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F016 /* HistoryPanelController.swift */; };
+		B015 /* ClipboardPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F017 /* ClipboardPickerView.swift */; };
+		B016 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F018 /* StatusBarController.swift */; };
+		B017 /* HistoryPanelMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F019 /* HistoryPanelMetrics.swift */; };
+		B018 /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F020 /* LaunchAtLogin.swift */; };
+		B019 /* ClippingThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = F021 /* ClippingThumbnail.swift */; };
+		B020 /* ClipboardGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022 /* ClipboardGroup.swift */; };
+		B021 /* ClippingStore+Groups.swift in Sources */ = {isa = PBXBuildFile; fileRef = F023 /* ClippingStore+Groups.swift */; };
+		B022 /* GroupsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F024 /* GroupsSettingsView.swift */; };
+		B023 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F025 /* SettingsWindowController.swift */; };
+		B024 /* KeyablePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F026 /* KeyablePanel.swift */; };
+		B025 /* ScopeKeyboardShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F027 /* ScopeKeyboardShortcuts.swift */; };
+		B026 /* ScopePickerMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = F028 /* ScopePickerMenu.swift */; };
+		B027 /* AppIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F029 /* AppIdentity.swift */; };
+		B028 /* AccessibilityAuthorization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F030 /* AccessibilityAuthorization.swift */; };
+		B029 /* PasteTargetTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F031 /* PasteTargetTracker.swift */; };
+		B030 /* AccessibilityPaste.swift in Sources */ = {isa = PBXBuildFile; fileRef = F032 /* AccessibilityPaste.swift */; };
+		B031 /* BuildFlavor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F033 /* BuildFlavor.swift */; };
+		B032 /* MenuBarIconFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F034 /* MenuBarIconFactory.swift */; };
+		B033 /* HexColorParsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = F035 /* HexColorParsing.swift */; };
+		B034 /* GroupScopePickerPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F036 /* GroupScopePickerPanel.swift */; };
+		B035 /* FileClipboardPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F037 /* FileClipboardPayload.swift */; };
+		B036 /* UpdaterController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F038 /* UpdaterController.swift */; };
 		B037 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = PROD_SPARKLE /* Sparkle */; };
+		B038 /* SecureInputProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = F039 /* SecureInputProbe.swift */; };
+		B039 /* SensitiveContentHeuristics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F040 /* SensitiveContentHeuristics.swift */; };
+		B040 /* SourceApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = F041 /* SourceApplication.swift */; };
+		B041 /* ClippingRecord+Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = F042 /* ClippingRecord+Display.swift */; };
+		B042 /* SourceAppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F043 /* SourceAppIconView.swift */; };
+		B043 /* IgnoredAppsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F044 /* IgnoredAppsSettingsView.swift */; };
+		B044 /* KeyboardShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = F045 /* KeyboardShortcut.swift */; };
+		B045 /* ShortcutRecorderField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F046 /* ShortcutRecorderField.swift */; };
+		B047 /* ItalianStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F048 /* ItalianStrings.swift */; };
+		B048 /* DeckLocalization in Frameworks */ = {isa = PBXBuildFile; productRef = PROD_DECKLOCALIZATION /* DeckLocalization */; };
+		B049 /* DeckDesign in Frameworks */ = {isa = PBXBuildFile; productRef = PROD_DECKDESIGN /* DeckDesign */; };
+		B050 /* CopyDeckGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F049 /* CopyDeckGuideView.swift */; };
+		B051 /* GuideWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F050 /* GuideWindowController.swift */; };
+		B052 /* CopyDeckHelpCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F051 /* CopyDeckHelpCommands.swift */; };
+		B053 /* CopyDeckGuideContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F052 /* CopyDeckGuideContent.swift */; };
+		B054 /* CopyDeckSettingsCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F053 /* CopyDeckSettingsCommands.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,6 +79,7 @@
 		F014 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		F015 /* GlobalHotKeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKeyService.swift; sourceTree = "<group>"; };
 		F016 /* HistoryPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryPanelController.swift; sourceTree = "<group>"; };
+		F017 /* ClipboardPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardPickerView.swift; sourceTree = "<group>"; };
 		F018 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		F019 /* HistoryPanelMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryPanelMetrics.swift; sourceTree = "<group>"; };
 		F020 /* LaunchAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLogin.swift; sourceTree = "<group>"; };
@@ -84,7 +91,6 @@
 		F026 /* KeyablePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyablePanel.swift; sourceTree = "<group>"; };
 		F027 /* ScopeKeyboardShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeKeyboardShortcuts.swift; sourceTree = "<group>"; };
 		F028 /* ScopePickerMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopePickerMenu.swift; sourceTree = "<group>"; };
-		F017 /* ClipboardPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardPickerView.swift; sourceTree = "<group>"; };
 		F029 /* AppIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIdentity.swift; sourceTree = "<group>"; };
 		F030 /* AccessibilityAuthorization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityAuthorization.swift; sourceTree = "<group>"; };
 		F031 /* PasteTargetTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteTargetTracker.swift; sourceTree = "<group>"; };
@@ -103,8 +109,12 @@
 		F044 /* IgnoredAppsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IgnoredAppsSettingsView.swift; sourceTree = "<group>"; };
 		F045 /* KeyboardShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardShortcut.swift; sourceTree = "<group>"; };
 		F046 /* ShortcutRecorderField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorderField.swift; sourceTree = "<group>"; };
-		F047 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		F048 /* ItalianStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItalianStrings.swift; sourceTree = "<group>"; };
+		F049 /* CopyDeckGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyDeckGuideView.swift; sourceTree = "<group>"; };
+		F050 /* GuideWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideWindowController.swift; sourceTree = "<group>"; };
+		F051 /* CopyDeckHelpCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyDeckHelpCommands.swift; sourceTree = "<group>"; };
+		F052 /* CopyDeckGuideContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyDeckGuideContent.swift; sourceTree = "<group>"; };
+		F053 /* CopyDeckSettingsCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyDeckSettingsCommands.swift; sourceTree = "<group>"; };
 		PROD /* CopyDeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CopyDeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -114,18 +124,84 @@
 			buildActionMask = 2147483647;
 			files = (
 				B037 /* Sparkle in Frameworks */,
+				B048 /* DeckLocalization in Frameworks */,
+				B049 /* DeckDesign in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		ROOT = {
+		GRP_APP /* CopyDeck */ = {
 			isa = PBXGroup;
 			children = (
-				GRP_APP /* CopyDeck */,
-				GRP_PRODUCTS /* Products */,
+				GRP_APP_ENTRY /* App */,
+				GRP_MODELS /* Models */,
+				GRP_CONTROLLERS /* Controllers */,
+				GRP_SERVICES /* Services */,
+				GRP_UTILITIES /* Utilities */,
+				GRP_VIEWS /* Views */,
+				GRP_GUIDE /* Guide */,
+				GRP_LOCALIZATION /* Localization */,
+				F010 /* Assets.xcassets */,
+				F011 /* CopyDeck.entitlements */,
+				F012 /* Info.plist */,
 			);
+			path = CopyDeck;
+			sourceTree = "<group>";
+		};
+		GRP_APP_ENTRY /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F001 /* CopyDeckApp.swift */,
+				F051 /* CopyDeckHelpCommands.swift */,
+				F053 /* CopyDeckSettingsCommands.swift */,
+				F029 /* AppIdentity.swift */,
+				F002 /* AppState.swift */,
+				F014 /* AppCoordinator.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		GRP_CONTROLLERS /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				F016 /* HistoryPanelController.swift */,
+				F018 /* StatusBarController.swift */,
+				F025 /* SettingsWindowController.swift */,
+				F026 /* KeyablePanel.swift */,
+				F050 /* GuideWindowController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		GRP_GUIDE /* Guide */ = {
+			isa = PBXGroup;
+			children = (
+				F052 /* CopyDeckGuideContent.swift */,
+			);
+			path = Guide;
+			sourceTree = "<group>";
+		};
+		GRP_LOCALIZATION /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				F048 /* ItalianStrings.swift */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		GRP_MODELS /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F004 /* ClippingRecord.swift */,
+				F037 /* FileClipboardPayload.swift */,
+				F013 /* HistoryScope.swift */,
+				F022 /* ClipboardGroup.swift */,
+				F003 /* Preferences.swift */,
+				F045 /* KeyboardShortcut.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 		GRP_PRODUCTS /* Products */ = {
@@ -136,115 +212,63 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		GRP_APP /* CopyDeck */ = {
+		GRP_SERVICES /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				GRP_APP_ENTRY /* App */,
-				GRP_MODELS /* Models */,
-				GRP_CONTROLLERS /* Controllers */,
-				GRP_SERVICES /* Services */,
-				GRP_UTILITIES /* Utilities */,
-				GRP_VIEWS /* Views */,
-				GRP_LOCALIZATION /* Localization */,
-				F010,
-				F011,
-				F012,
+				F005 /* PasteboardMonitor.swift */,
+				F006 /* ClippingStore.swift */,
+				F007 /* PasteService.swift */,
+				F015 /* GlobalHotKeyService.swift */,
+				F020 /* LaunchAtLogin.swift */,
+				F030 /* AccessibilityAuthorization.swift */,
+				F031 /* PasteTargetTracker.swift */,
+				F032 /* AccessibilityPaste.swift */,
+				F039 /* SecureInputProbe.swift */,
+				F023 /* ClippingStore+Groups.swift */,
+				F027 /* ScopeKeyboardShortcuts.swift */,
+				F038 /* UpdaterController.swift */,
 			);
-			path = CopyDeck;
-			sourceTree = "<group>";
-		};
-		GRP_APP_ENTRY /* App */ = {
-			isa = PBXGroup;
-			children = (
-				F001,
-				F029,
-				F002,
-				F014,
-			);
-			path = App;
-			sourceTree = "<group>";
-		};
-		GRP_MODELS /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				F004,
-				F037,
-				F013,
-				F022,
-				F003,
-				F045,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		GRP_CONTROLLERS /* Controllers */ = {
-			isa = PBXGroup;
-			children = (
-				F016,
-				F018,
-				F025,
-				F026,
-			);
-			path = Controllers;
-			sourceTree = "<group>";
-		};
-		GRP_LOCALIZATION /* Localization */ = {
-			isa = PBXGroup;
-			children = (
-				F047,
-				F048,
-			);
-			path = Localization;
+			path = Services;
 			sourceTree = "<group>";
 		};
 		GRP_UTILITIES /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
-				F033,
-				F034,
-				F035,
-				F019,
-				F040,
-				F041,
-				F042,
+				F033 /* BuildFlavor.swift */,
+				F034 /* MenuBarIconFactory.swift */,
+				F035 /* HexColorParsing.swift */,
+				F019 /* HistoryPanelMetrics.swift */,
+				F040 /* SensitiveContentHeuristics.swift */,
+				F041 /* SourceApplication.swift */,
+				F042 /* ClippingRecord+Display.swift */,
 			);
 			path = Utilities;
-			sourceTree = "<group>";
-		};
-		GRP_SERVICES /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				F005,
-				F006,
-				F007,
-				F015,
-				F020,
-				F030,
-				F031,
-				F032,
-				F039,
-				F023,
-				F027,
-				F038,
-			);
-			path = Services;
 			sourceTree = "<group>";
 		};
 		GRP_VIEWS /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				F008,
-				F009,
-				F017,
-				F021,
-				F024,
-				F028,
-				F036,
-				F043,
-				F044,
-				F046,
+				F008 /* HistoryView.swift */,
+				F009 /* PreferencesView.swift */,
+				F017 /* ClipboardPickerView.swift */,
+				F021 /* ClippingThumbnail.swift */,
+				F024 /* GroupsSettingsView.swift */,
+				F028 /* ScopePickerMenu.swift */,
+				F036 /* GroupScopePickerPanel.swift */,
+				F043 /* SourceAppIconView.swift */,
+				F044 /* IgnoredAppsSettingsView.swift */,
+				F046 /* ShortcutRecorderField.swift */,
+				F049 /* CopyDeckGuideView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		ROOT = {
+			isa = PBXGroup;
+			children = (
+				GRP_APP /* CopyDeck */,
+				GRP_PRODUCTS /* Products */,
+			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -265,6 +289,8 @@
 			name = CopyDeck;
 			packageProductDependencies = (
 				PROD_SPARKLE /* Sparkle */,
+				PROD_DECKLOCALIZATION /* DeckLocalization */,
+				PROD_DECKDESIGN /* DeckDesign */,
 			);
 			productName = CopyDeck;
 			productReference = PROD /* CopyDeck.app */;
@@ -292,6 +318,7 @@
 			mainGroup = ROOT;
 			packageReferences = (
 				PKG_SPARKLE /* XCRemoteSwiftPackageReference "Sparkle" */,
+				PKG_DECKKIT /* XCLocalSwiftPackageReference "../deckkit" */,
 			);
 			productRefGroup = GRP_PRODUCTS /* Products */;
 			projectDirPath = "";
@@ -318,51 +345,55 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B001,
-				B002,
-				B003,
-				B004,
-				B005,
-				B006,
-				B007,
-				B008,
-				B009,
-				B011,
-				B012,
-				B013,
-				B014,
-				B015,
-				B016,
-				B017,
-				B018,
-				B019,
-				B020,
-				B021,
-				B022,
-				B023,
-				B024,
-				B025,
-				B026,
-				B027,
-				B028,
-				B029,
-				B030,
-				B031,
-				B032,
-				B033,
-				B034,
-				B035,
-				B036,
-				B038,
-				B039,
-				B040,
-				B041,
-				B042,
-				B043,
-				B044,
-				B045,
-				B046,
-				B047,
+				B001 /* CopyDeckApp.swift in Sources */,
+				B002 /* AppState.swift in Sources */,
+				B003 /* Preferences.swift in Sources */,
+				B004 /* ClippingRecord.swift in Sources */,
+				B005 /* PasteboardMonitor.swift in Sources */,
+				B006 /* ClippingStore.swift in Sources */,
+				B007 /* PasteService.swift in Sources */,
+				B008 /* HistoryView.swift in Sources */,
+				B009 /* PreferencesView.swift in Sources */,
+				B011 /* HistoryScope.swift in Sources */,
+				B012 /* AppCoordinator.swift in Sources */,
+				B013 /* GlobalHotKeyService.swift in Sources */,
+				B014 /* HistoryPanelController.swift in Sources */,
+				B015 /* ClipboardPickerView.swift in Sources */,
+				B016 /* StatusBarController.swift in Sources */,
+				B017 /* HistoryPanelMetrics.swift in Sources */,
+				B018 /* LaunchAtLogin.swift in Sources */,
+				B019 /* ClippingThumbnail.swift in Sources */,
+				B020 /* ClipboardGroup.swift in Sources */,
+				B021 /* ClippingStore+Groups.swift in Sources */,
+				B022 /* GroupsSettingsView.swift in Sources */,
+				B023 /* SettingsWindowController.swift in Sources */,
+				B024 /* KeyablePanel.swift in Sources */,
+				B025 /* ScopeKeyboardShortcuts.swift in Sources */,
+				B026 /* ScopePickerMenu.swift in Sources */,
+				B027 /* AppIdentity.swift in Sources */,
+				B028 /* AccessibilityAuthorization.swift in Sources */,
+				B029 /* PasteTargetTracker.swift in Sources */,
+				B030 /* AccessibilityPaste.swift in Sources */,
+				B031 /* BuildFlavor.swift in Sources */,
+				B032 /* MenuBarIconFactory.swift in Sources */,
+				B033 /* HexColorParsing.swift in Sources */,
+				B034 /* GroupScopePickerPanel.swift in Sources */,
+				B035 /* FileClipboardPayload.swift in Sources */,
+				B036 /* UpdaterController.swift in Sources */,
+				B038 /* SecureInputProbe.swift in Sources */,
+				B039 /* SensitiveContentHeuristics.swift in Sources */,
+				B040 /* SourceApplication.swift in Sources */,
+				B041 /* ClippingRecord+Display.swift in Sources */,
+				B042 /* SourceAppIconView.swift in Sources */,
+				B043 /* IgnoredAppsSettingsView.swift in Sources */,
+				B044 /* KeyboardShortcut.swift in Sources */,
+				B045 /* ShortcutRecorderField.swift in Sources */,
+				B047 /* ItalianStrings.swift in Sources */,
+				B050 /* CopyDeckGuideView.swift in Sources */,
+				B051 /* GuideWindowController.swift in Sources */,
+				B052 /* CopyDeckHelpCommands.swift in Sources */,
+				B053 /* CopyDeckGuideContent.swift in Sources */,
+				B054 /* CopyDeckSettingsCommands.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -392,6 +423,31 @@
 			};
 			name = Debug;
 		};
+		CFG_DEBUG_TARGET /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-Debug";
+				CODE_SIGN_ENTITLEMENTS = CopyDeck/CopyDeck.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 9V7GQ329MP;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CopyDeck/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "CopyDeck Debug";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.1;
+				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.copydeck;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
 		CFG_RELEASE_PROJECT /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -409,39 +465,15 @@
 			};
 			name = Release;
 		};
-		CFG_DEBUG_TARGET /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = CopyDeck/CopyDeck.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 9V7GQ329MP;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CopyDeck/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-Debug;
-				INFOPLIST_KEY_CFBundleDisplayName = "CopyDeck Debug";
-				MARKETING_VERSION = 0.3.0;
-				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.copydeck;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
 		CFG_RELEASE_TARGET /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = CopyDeck/CopyDeck.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 9V7GQ329MP;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 9V7GQ329MP;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = CopyDeck/Info.plist;
@@ -449,8 +481,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				MARKETING_VERSION = 0.3.0;
+				MARKETING_VERSION = 0.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.copydeck;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -481,6 +512,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		PKG_DECKKIT /* XCLocalSwiftPackageReference "../deckkit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../deckkit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		PKG_SPARKLE /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -493,6 +531,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		PROD_DECKDESIGN /* DeckDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG_DECKKIT /* XCLocalSwiftPackageReference "../deckkit" */;
+			productName = DeckDesign;
+		};
+		PROD_DECKLOCALIZATION /* DeckLocalization */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG_DECKKIT /* XCLocalSwiftPackageReference "../deckkit" */;
+			productName = DeckLocalization;
+		};
 		PROD_SPARKLE /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = PKG_SPARKLE /* XCRemoteSwiftPackageReference "Sparkle" */;

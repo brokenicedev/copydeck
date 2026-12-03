@@ -1,6 +1,7 @@
 import AppKit
 import Carbon.HIToolbox
 import CoreGraphics
+import DeckLocalization
 import UniformTypeIdentifiers
 
 enum PasteService {

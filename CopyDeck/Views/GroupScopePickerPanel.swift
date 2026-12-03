@@ -1,3 +1,4 @@
+import DeckLocalization
 import SwiftUI
 
 /// Elenco gruppi in popover (i `Menu` SwiftUI su macOS non disegnano bene le viste custom).

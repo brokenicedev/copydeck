@@ -1,3 +1,4 @@
+import DeckLocalization
 import Foundation
 
 enum Preferences {
@@ -162,6 +163,48 @@ enum Preferences {
         defaults.set(value, forKey: Keys.showSourceAppIcons)
     }
 
+    /// After copy/paste from the panel, move the item to the top of the list (updates `created_at`). Default: off.
+    static var updateHistoryAfterPanelAction: Bool {
+        defaults.bool(forKey: Keys.updateHistoryAfterPanelAction)
+    }
+
+    static func setUpdateHistoryAfterPanelAction(_ value: Bool) {
+        defaults.set(value, forKey: Keys.updateHistoryAfterPanelAction)
+    }
+
+    /// Reopen the panel with the last selected row (per scope). Default: off.
+    static var rememberPanelSelection: Bool {
+        defaults.bool(forKey: Keys.rememberPanelSelection)
+    }
+
+    static func setRememberPanelSelection(_ value: Bool) {
+        defaults.set(value, forKey: Keys.rememberPanelSelection)
+    }
+
+    /// Starred items sort above others in the list. Default: off (date only).
+    static var pinStarredItemsToTop: Bool {
+        defaults.bool(forKey: Keys.pinStarredItemsToTop)
+    }
+
+    static func setPinStarredItemsToTop(_ value: Bool) {
+        defaults.set(value, forKey: Keys.pinStarredItemsToTop)
+    }
+
+    static func lastSelectedClippingID(for scope: HistoryScope) -> UUID? {
+        let key = Keys.lastSelectionPrefix + scope.id
+        guard let raw = defaults.string(forKey: key) else { return nil }
+        return UUID(uuidString: raw)
+    }
+
+    static func setLastSelectedClippingID(_ id: UUID?, for scope: HistoryScope) {
+        let key = Keys.lastSelectionPrefix + scope.id
+        if let id {
+            defaults.set(id.uuidString, forKey: key)
+        } else {
+            defaults.removeObject(forKey: key)
+        }
+    }
+
     static var unmaskedClippingIDs: Set<UUID> {
         Set((defaults.stringArray(forKey: Keys.unmaskedClippingIDs) ?? []).compactMap(UUID.init(uuidString:)))
     }
@@ -251,6 +294,10 @@ enum Preferences {
         static let unmaskedClippingIDs = "unmaskedClippingIDs"
         static let panelToggleShortcut = "panelToggleShortcut"
         static let recordingToggleShortcut = "recordingToggleShortcut"
+        static let updateHistoryAfterPanelAction = "updateHistoryAfterPanelAction"
+        static let rememberPanelSelection = "rememberPanelSelection"
+        static let pinStarredItemsToTop = "pinStarredItemsToTop"
+        static let lastSelectionPrefix = "lastPanelSelection_"
     }
 }
 

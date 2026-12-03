@@ -1,3 +1,4 @@
+import DeckLocalization
 import SwiftUI
 
 struct SourceAppIconView: View {

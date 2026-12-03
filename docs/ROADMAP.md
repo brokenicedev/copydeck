@@ -52,9 +52,9 @@ Obiettivo: clipboard manager completo e manutenibile, **senza** copiare UI/brand
 ### Fase 2 — Shortcut e azioni
 
 - [ ] **Preferenze → Cronologia** (comportamento lista e incolla)
-  - [ ] Riordina in cima dopo copia/incolla dall’app (“update history after action”)
-  - [ ] Apri pannello con ultima selezione invece del primo (“remember selection”)
-  - [ ] Preferiti sempre in cima alla lista (oltre ai gruppi scope)
+  - [x] Riordina in cima dopo copia/incolla dall’app (“update history after action”) — opzione, default off
+  - [x] Apri pannello con ultima selezione invece del primo (“remember selection”) — opzione, default off
+  - [x] Preferiti sempre in cima alla lista (oltre ai gruppi scope) — opzione, default off
   - [ ] Mostra scorciatoie numeriche rapide (1–9) accanto alle righe
   - [ ] Separatori visivi tra elementi (toggle)
   - [ ] Anteprima link in lista (vedi anche Fase 4 `LPMetadataProvider`)

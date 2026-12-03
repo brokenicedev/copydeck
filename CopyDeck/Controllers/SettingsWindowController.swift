@@ -1,8 +1,11 @@
 import AppKit
+import DeckLocalization
 import SwiftUI
 
 @MainActor
 enum SettingsWindowController {
+    static let windowID = "copydeck.settings"
+
     private static var window: NSWindow?
     private static var outsideClickMonitor: Any?
 
@@ -13,21 +16,24 @@ enum SettingsWindowController {
     static func show() {
         AppCoordinator.closeAllPanels()
         guard let appState = AppCoordinator.appState else { return }
-        let hosting = NSHostingController(
-            rootView: PreferencesView().environmentObject(appState)
-        )
+        let root = PreferencesView()
+            .environmentObject(appState)
+        let hosting = NSHostingController(rootView: root)
+        hosting.sizingOptions = .preferredContentSize
         if let window {
             window.contentViewController = hosting
+            window.setContentSize(NSSize(width: 480, height: 640))
         } else {
             let newWindow = NSWindow(
-                contentRect: NSRect(x: 0, y: 0, width: 480, height: 480),
-                styleMask: [.titled, .closable],
+                contentRect: NSRect(x: 0, y: 0, width: 480, height: 640),
+                styleMask: [.titled, .closable, .resizable],
                 backing: .buffered,
                 defer: false
             )
             newWindow.title = title
             newWindow.contentViewController = hosting
             newWindow.isReleasedWhenClosed = false
+            newWindow.identifier = NSUserInterfaceItemIdentifier(windowID)
             newWindow.center()
             if Preferences.hidePanelFromScreenCapture {
                 newWindow.sharingType = .none

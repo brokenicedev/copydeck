@@ -1,3 +1,5 @@
+import DeckDesign
+import DeckLocalization
 import SwiftUI
 
 struct PreferencesView: View {
@@ -15,11 +17,18 @@ struct PreferencesView: View {
     @State private var maskSensitive = Preferences.maskSensitiveInList
     @State private var hideFromCapture = Preferences.hidePanelFromScreenCapture
     @State private var showSourceIcons = Preferences.showSourceAppIcons
+    @State private var updateHistoryAfterAction = Preferences.updateHistoryAfterPanelAction
+    @State private var rememberSelection = Preferences.rememberPanelSelection
+    @State private var pinStarredToTop = Preferences.pinStarredItemsToTop
     @State private var panelShortcut = Preferences.panelToggleShortcut
     @State private var recordingShortcut = Preferences.recordingToggleShortcut
     @State private var shortcutConflictMessage: String?
+    @State private var showClearAllHistoryConfirm = false
+    @State private var showClearListConfirm = false
+    @State private var listToClear: HistoryScope = .general
 
     var body: some View {
+        ScrollView {
         Form {
             GroupsSettingsView()
 
@@ -130,13 +139,48 @@ struct PreferencesView: View {
                 }
             }
 
-            Section(tr("History")) {
+            Section {
                 Stepper(value: $maxHistory, in: 50...10_000, step: 50) {
                     Text(tr("Keep up to {1} items", String(maxHistory)))
                 }
-                Button(tr("Clear all history"), role: .destructive) {
-                    appState.clearHistory()
+                Toggle(tr("Move item to top after copy or paste from the panel"), isOn: $updateHistoryAfterAction)
+                Toggle(tr("Remember selection when reopening the panel"), isOn: $rememberSelection)
+                Toggle(tr("Show starred items at the top"), isOn: $pinStarredToTop)
+            } header: {
+                Text(tr("History"))
+            } footer: {
+                Text(tr("List order defaults to date. The three options above are off by default."))
+                    .font(.caption)
+            }
+
+            Section {
+                Picker(tr("List to clear"), selection: $listToClear) {
+                    Text(appState.title(for: .general)).tag(HistoryScope.general)
+                    ForEach(appState.sortedGroups) { group in
+                        Text(group.name).tag(HistoryScope.group(group.id))
+                    }
                 }
+                Button(tr("Clear list"), role: .destructive) {
+                    showClearListConfirm = true
+                }
+                Button(tr("Clear all history"), role: .destructive) {
+                    showClearAllHistoryConfirm = true
+                }
+            } header: {
+                Text(tr("Empty lists"))
+            } footer: {
+                Text(tr("“Clear list” removes only the chosen scope. “Clear all history” deletes every item in General and in all groups."))
+                    .font(.caption)
+            }
+
+            Section {
+                ThemeSettingsView()
+            } header: {
+                Text(tr("Theme"))
+            } footer: {
+                Text(tr("“Sync with OS” only follows macOS light/dark for the selected theme (e.g. CopyDeck / CopyDeck Light), without changing your palette family."))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section {
@@ -159,13 +203,40 @@ struct PreferencesView: View {
             }
         }
         .formStyle(.grouped)
+        .frame(width: 440)
+        }
         .id(appState.language)
-        .frame(width: 460, height: 600)
+        .frame(width: 480, height: 640)
         .onAppear { refreshAccessibilityStatus() }
         .onReceive(Timer.publish(every: 1.0, on: .main, in: .common).autoconnect()) { _ in
             refreshAccessibilityStatus()
         }
         .onDisappear(perform: save)
+        .alert(tr("Clear list?"), isPresented: $showClearListConfirm) {
+            Button(tr("Cancel"), role: .cancel) {}
+            Button(tr("Clear"), role: .destructive) {
+                appState.clearScope(listToClear)
+            }
+        } message: {
+            Text(clearListAlertMessage)
+        }
+        .alert(tr("Clear all history?"), isPresented: $showClearAllHistoryConfirm) {
+            Button(tr("Cancel"), role: .cancel) {}
+            Button(tr("Clear all history"), role: .destructive) {
+                appState.clearHistory()
+            }
+        } message: {
+            Text(tr("Everything in General and in every group will be deleted permanently."))
+        }
+    }
+
+    private var clearListAlertMessage: String {
+        switch listToClear {
+        case .general:
+            return tr("All items in General will be deleted.")
+        case .group(let id):
+            return tr("All items in “{1}” will be deleted. The group is kept.", appState.title(for: .group(id)))
+        }
     }
 
     private var accessibilityFooterSteps: String {
@@ -218,7 +289,11 @@ struct PreferencesView: View {
         Preferences.setMaskSensitiveInList(maskSensitive)
         Preferences.setHidePanelFromScreenCapture(hideFromCapture)
         Preferences.setShowSourceAppIcons(showSourceIcons)
+        Preferences.setUpdateHistoryAfterPanelAction(updateHistoryAfterAction)
+        Preferences.setRememberPanelSelection(rememberSelection)
+        Preferences.setPinStarredItemsToTop(pinStarredToTop)
         Preferences.setPanelToggleShortcut(panelShortcut)
+        appState.reloadFromStore()
         Preferences.setRecordingToggleShortcut(recordingShortcut)
         AppCoordinator.reloadGlobalHotKeys()
         AppCoordinator.historyPanel?.refreshScreenCapturePrivacy()
