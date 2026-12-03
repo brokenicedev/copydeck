@@ -12,6 +12,24 @@
     -->
     <!-- ITEMS -->
     <item>
+      <title>0.3.2</title>
+      <pubDate>Thu, 03 Dec 2026 17:06:28 GMT</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.3.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/brokenicedev/copydeck/releases/tag/v0.3.2</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<p>## CopyDeck 0.3.2</p><p>Nuova icona nella menu bar, più nitida e coerente con il brand Deck.</p><p>### Novità</p><p>- Icona menu bar dedicata (**MenuBarMark**), ottimizzata per lo spazio da 18 pt di macOS.
+- Stato **registrazione attiva**: l’icona si attenua quando CopyDeck non sta registrando gli appunti, per dare un feedback visivo immediato.
+- In build **Debug**, la striscia gialla che distingue la build di sviluppo resta visibile; nelle **Preferenze → Avanzate** puoi attivare **Anteprima icona menu bar (Release)** per vedere l’icona come la vedranno gli utenti (template bianca/grigia, senza striscia).</p><p>### Miglioramenti</p><p>- Aggiornamento dell’icona quando cambiano le preferenze di anteprima o lo stato di registrazione.
+- Etichetta VoiceOver per l’icona menu bar allineata al nome dell’app (CopyDeck / CopyDeck Debug).</p><p>### Requisiti</p><p>- macOS 14.0 o successivo.
+- Se aggiorni da una versione precedente, cronologia e preferenze restano invariate.</p>]]></description>
+      <enclosure
+        url="https://github.com/brokenicedev/copydeck/releases/download/v0.3.2/CopyDeck-0.3.2.dmg"
+        length="2608850"
+        type="application/octet-stream"
+        sparkle:edSignature="Lgm8XwTgrY+uuI9zSg8jI34hbRXPeRaVrNBu5JWE32XzQe4uUWLAIpQuu4Mw0nYuMv5aymK1cD1M4sKx71OADw==" />
+    </item>
+    <item>
       <title>0.3.1</title>
       <pubDate>Thu, 03 Dec 2026 13:30:55 GMT</pubDate>
       <sparkle:version>4</sparkle:version>
