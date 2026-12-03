@@ -89,6 +89,14 @@ In alternativa apri `CopyDeck.xcodeproj` in Xcode e premi **Run**.
 
 > La build Debug si chiama **CopyDeck Debug** e ha una **barra gialla** sull'icona, così non la confondi con quella installata.
 
+Icona app: la sorgente di design è `../icons/copydeck-icon.png` (suite Deck). Dopo aver aggiornato PNG/SVG, rigenera le dimensioni nel catalogo con:
+
+```bash
+swift Scripts/generate_app_icons.swift
+```
+
+Lo script compone l’icona su sfondo scuro a tutto campo (come LaraDeck nel Dock) e rigenera `AppIcon-Debug` con la barra gialla.
+
 ### Struttura del progetto
 
 ```text

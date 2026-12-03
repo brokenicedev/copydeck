@@ -12,6 +12,26 @@
     -->
     <!-- ITEMS -->
     <item>
+      <title>0.3.1</title>
+      <pubDate>Thu, 03 Dec 2026 13:30:55 GMT</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/brokenicedev/copydeck/releases/tag/v0.3.1</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<p>CopyDeck 0.3.1 — il clipboard manager della suite Deck
+  (evoluzione di CAP): nuovo nome, icona e feed aggiornamenti su
+  brokenicedev/copydeck.</p><p>Al primo avvio migra automaticamente cronologia
+  e preferenze da CAP (brokenice.it.cap, com.francesco.CAP e build
+  precedenti). Riattiva Accessibilità e, se serve, Avvio al login.</p><p>Guida
+  integrata da menu bar (Aiuto → Guida CopyDeck). Impostazioni e cronologia
+  riviste; localizzazione italiana aggiornata.</p>]]></description>
+      <enclosure
+        url="https://github.com/brokenicedev/copydeck/releases/download/v0.3.1/CopyDeck-0.3.1.dmg"
+        length="2582271"
+        type="application/octet-stream"
+        sparkle:edSignature="Ed+eFb4ZdLzLwTDDMRaMznNcu4vEn1FxQCcviqVax0MbTgpGNO3dt2D/s2NOPTkv8D9R4x1E767nEWD3LunvDg==" />
+    </item>
+    <item>
       <title>0.3.0</title>
       <pubDate>Tue, 03 Nov 2026 16:24:07 GMT</pubDate>
       <sparkle:version>3</sparkle:version>

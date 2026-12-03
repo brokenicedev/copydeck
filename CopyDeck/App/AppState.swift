@@ -1,5 +1,6 @@
 import AppKit
 import Combine
+import DeckLocalization
 import Foundation
 
 @MainActor
@@ -20,6 +21,7 @@ final class AppState: ObservableObject {
             Preferences.setLanguage(language)
             Localization.language = language
             SettingsWindowController.updateTitle()
+            GuideWindowController.updateTitle()
         }
     }
 
@@ -28,6 +30,7 @@ final class AppState: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
 
     init() {
+        Localization.register(italianStrings, for: .italian)
         Localization.language = Preferences.language
         AppCoordinator.appState = self
         reloadGroups()
@@ -107,6 +110,11 @@ final class AppState: ObservableObject {
         selectScope(.group(sorted[index - 1].id))
     }
 
+    func savePanelSelectionForScope() {
+        guard Preferences.rememberPanelSelection else { return }
+        Preferences.setLastSelectedClippingID(selectedClippingID, for: activeScope)
+    }
+
     func paste(_ clipping: ClippingRecord, plainTextOnly: Bool = false) {
         let deliver: ClippingRecord
         if plainTextOnly, let text = PasteService.plainText(for: clipping) {
@@ -135,6 +143,7 @@ final class AppState: ObservableObject {
                 } else {
                     PasteService.paste(deliver)
                 }
+                promoteAfterPanelAction(clipping.id)
             }
         } else {
             if plainTextOnly {
@@ -142,6 +151,7 @@ final class AppState: ObservableObject {
             } else {
                 PasteService.writeToPasteboard(deliver)
             }
+            promoteAfterPanelAction(clipping.id)
         }
     }
 
@@ -151,6 +161,7 @@ final class AppState: ObservableObject {
         } else {
             PasteService.writeToPasteboard(clipping)
         }
+        promoteAfterPanelAction(clipping.id)
     }
 
     func toggleSensitiveMask(for clipping: ClippingRecord) {
@@ -182,6 +193,12 @@ final class AppState: ObservableObject {
     }
 
     func prepareForKeyboardNavigation() {
+        if Preferences.rememberPanelSelection,
+           let saved = Preferences.lastSelectedClippingID(for: activeScope),
+           filteredClippings.contains(where: { $0.id == saved }) {
+            selectedClippingID = saved
+            return
+        }
         ensureSelection()
     }
 
@@ -235,7 +252,11 @@ final class AppState: ObservableObject {
 
     func toggleStar(_ clipping: ClippingRecord) {
         guard let updated = try? store.setStarred(id: clipping.id, starred: !clipping.isStarred) else { return }
-        replaceInList(updated)
+        if Preferences.pinStarredItemsToTop {
+            reloadScope(activeScope)
+        } else {
+            replaceInList(updated)
+        }
     }
 
     func delete(_ clipping: ClippingRecord) {
@@ -245,9 +266,15 @@ final class AppState: ObservableObject {
     }
 
     func clearActiveScope() {
-        try? store.clearScope(activeScope)
-        clippings = []
-        selectedClippingID = nil
+        clearScope(activeScope)
+    }
+
+    func clearScope(_ scope: HistoryScope) {
+        try? store.clearScope(scope)
+        if activeScope == scope {
+            clippings = []
+            selectedClippingID = nil
+        }
     }
 
     func clearHistory() {
@@ -313,8 +340,26 @@ final class AppState: ObservableObject {
     }
 
     private func reloadScope(_ scope: HistoryScope) {
-        clippings = (try? store.fetch(scope: scope, limit: Preferences.maxHistoryCount)) ?? []
+        clippings = (try? store.fetch(
+            scope: scope,
+            limit: Preferences.maxHistoryCount,
+            pinStarredToTop: Preferences.pinStarredItemsToTop
+        )) ?? []
         ensureSelection()
+    }
+
+    func bumpHistoryAfterPanelUse(_ id: UUID) {
+        promoteAfterPanelAction(id)
+    }
+
+    private func promoteAfterPanelAction(_ id: UUID) {
+        guard Preferences.updateHistoryAfterPanelAction else { return }
+        guard (try? store.touchPanelAction(id: id)) != nil else { return }
+        let selected = selectedClippingID
+        reloadScope(activeScope)
+        if let selected, filteredClippings.contains(where: { $0.id == selected }) {
+            selectedClippingID = selected
+        }
     }
 
     private func ensureSelection() {

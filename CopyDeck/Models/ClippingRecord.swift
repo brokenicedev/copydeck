@@ -1,3 +1,4 @@
+import DeckLocalization
 import Foundation
 
 struct ClippingRecord: Identifiable, Equatable, Sendable {

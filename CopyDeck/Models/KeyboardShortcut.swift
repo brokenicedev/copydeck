@@ -1,5 +1,6 @@
 import AppKit
 import Carbon.HIToolbox
+import DeckLocalization
 import Foundation
 
 struct KeyboardShortcut: Codable, Equatable, Hashable {

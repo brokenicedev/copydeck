@@ -53,6 +53,7 @@ final class HistoryPanelController {
     }
 
     func close() {
+        appState.savePanelSelectionForScope()
         panel?.hidesOnDeactivate = !appState.isPanelPinned
         panel?.orderOut(nil)
         removeMonitors()
@@ -337,5 +338,6 @@ final class HistoryPanelController {
             }
             isPerformingPaste = false
         }
+        appState.bumpHistoryAfterPanelUse(clipping.id)
     }
 }

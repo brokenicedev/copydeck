@@ -1,3 +1,4 @@
+import DeckLocalization
 import Foundation
 import UniformTypeIdentifiers
 

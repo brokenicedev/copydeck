@@ -1,10 +1,12 @@
 import AppKit
+import DeckDesign
+import DeckLocalization
 import SwiftUI
 
 struct ClipboardPickerView: View {
     @EnvironmentObject private var appState: AppState
     @State private var isSearchVisible = false
-    @State private var showDeleteGroupConfirm = false
+    @State private var showClearGroupConfirm = false
     @State private var showClearConfirm = false
     @State private var showDeleteItemConfirm = false
     @FocusState private var searchFocused: Bool
@@ -34,7 +36,8 @@ struct ClipboardPickerView: View {
             minHeight: HistoryPanelMetrics.minHeight,
             maxHeight: .infinity
         )
-        .preferredColorScheme(.dark)
+        .background(ThemeBackground())
+        .appThemed()
         .focusable(true)
         .focusEffectDisabled()
         .onKeyPress(.upArrow) {
@@ -45,14 +48,14 @@ struct ClipboardPickerView: View {
             appState.selectNextClipping()
             return .handled
         }
-        .alert(tr("Delete the group?"), isPresented: $showDeleteGroupConfirm) {
+        .alert(tr("Clear group?"), isPresented: $showClearGroupConfirm) {
             Button(tr("Cancel"), role: .cancel) {}
-            Button(tr("Delete"), role: .destructive) {
-                try? appState.deleteActiveGroup()
+            Button(tr("Clear"), role: .destructive) {
+                appState.clearActiveScope()
             }
         } message: {
             if case .group(let id) = appState.activeScope {
-                Text(tr("Items in “{1}” will move back to General.", appState.title(for: .group(id))))
+                Text(tr("All items in “{1}” will be deleted. The group is kept.", appState.title(for: .group(id))))
             }
         }
         .alert(tr("Clear General?"), isPresented: $showClearConfirm) {
@@ -120,6 +123,10 @@ struct ClipboardPickerView: View {
             ) {
                 appState.isPanelPinned.toggle()
             }
+
+            DeckHelpToolbarButton {
+                GuideWindowController.show()
+            }
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
@@ -157,7 +164,7 @@ struct ClipboardPickerView: View {
         }
         switch appState.activeScope {
         case .general: return tr("Clear General")
-        case .group: return tr("Delete group")
+        case .group: return tr("Clear group")
         }
     }
 
@@ -170,7 +177,7 @@ struct ClipboardPickerView: View {
         case .general:
             showClearConfirm = true
         case .group:
-            showDeleteGroupConfirm = true
+            showClearGroupConfirm = true
         }
     }
 

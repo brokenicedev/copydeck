@@ -70,14 +70,15 @@ final class ClippingStore {
         }
     }
 
-    func fetch(scope: HistoryScope, limit: Int) throws -> [ClippingRecord] {
+    func fetch(scope: HistoryScope, limit: Int, pinStarredToTop: Bool = false) throws -> [ClippingRecord] {
+        let order = pinStarredToTop ? "ORDER BY is_starred DESC, created_at DESC" : "ORDER BY created_at DESC"
         switch scope {
         case .general:
             let sql = """
             SELECT id, created_at, title, plain_text, payload, payload_format, source_bundle_id, is_starred, group_id
             FROM clippings
             WHERE group_id IS NULL
-            ORDER BY created_at DESC
+            \(order)
             LIMIT ?
             """
             return try query(sql) { stmt in
@@ -88,7 +89,7 @@ final class ClippingStore {
             SELECT id, created_at, title, plain_text, payload, payload_format, source_bundle_id, is_starred, group_id
             FROM clippings
             WHERE group_id = ?
-            ORDER BY created_at DESC
+            \(order)
             LIMIT ?
             """
             return try query(sql) { stmt in
@@ -96,6 +97,17 @@ final class ClippingStore {
                 sqlite3_bind_int(stmt, 2, Int32(limit))
             }
         }
+    }
+
+    /// Bumps an item to the top of date-ordered lists (does not change starred state).
+    func touchPanelAction(id: UUID, at date: Date = Date()) throws -> ClippingRecord {
+        let sql = "UPDATE clippings SET created_at = ? WHERE id = ?"
+        try run(sql) { stmt in
+            sqlite3_bind_double(stmt, 1, date.timeIntervalSince1970)
+            sqlite3_bind_text(stmt, 2, id.uuidString, -1, sqliteTransient)
+        }
+        guard let row = try fetchOne(id: id) else { throw ClippingStoreError.executionFailed }
+        return row
     }
 
     func setGroupId(id: UUID, groupId: UUID?) throws -> ClippingRecord {
