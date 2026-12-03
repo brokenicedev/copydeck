@@ -154,6 +154,18 @@ enum Preferences {
         defaults.set(value, forKey: Keys.hidePanelFromScreenCapture)
     }
 
+    /// Solo utile in build Debug: icona menu bar come in Release (template, senza striscia gialla).
+    /// Default attivo finché non salvi esplicitamente `false` in Impostazioni.
+    static var debugPreviewReleaseMenuBarIcon: Bool {
+        guard BuildFlavor.isDebug else { return false }
+        if defaults.object(forKey: Keys.debugPreviewReleaseMenuBarIcon) == nil { return true }
+        return defaults.bool(forKey: Keys.debugPreviewReleaseMenuBarIcon)
+    }
+
+    static func setDebugPreviewReleaseMenuBarIcon(_ value: Bool) {
+        defaults.set(value, forKey: Keys.debugPreviewReleaseMenuBarIcon)
+    }
+
     static var showSourceAppIcons: Bool {
         if defaults.object(forKey: Keys.showSourceAppIcons) == nil { return true }
         return defaults.bool(forKey: Keys.showSourceAppIcons)
@@ -298,6 +310,7 @@ enum Preferences {
         static let rememberPanelSelection = "rememberPanelSelection"
         static let pinStarredItemsToTop = "pinStarredItemsToTop"
         static let lastSelectionPrefix = "lastPanelSelection_"
+        static let debugPreviewReleaseMenuBarIcon = "debugPreviewReleaseMenuBarIcon"
     }
 }
 

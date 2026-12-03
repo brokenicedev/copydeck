@@ -31,11 +31,17 @@ final class StatusBarController: NSObject {
             .store(in: &cancellables)
     }
 
+    func refreshIcon() {
+        updateIcon()
+    }
+
     private func updateIcon() {
-        let symbol = appState.isRecording ? "doc.on.clipboard.fill" : "doc.on.clipboard"
-        let image = MenuBarIconFactory.make(symbolName: symbol, debugStripe: BuildFlavor.isDebug)
+        let image = MenuBarIconFactory.make(
+            recording: appState.isRecording,
+            debugStripe: BuildFlavor.menuBarShowsDebugStripe
+        )
         statusItem?.button?.image = image
-        statusItem?.button?.image?.isTemplate = !BuildFlavor.isDebug
+        statusItem?.button?.image?.isTemplate = !BuildFlavor.menuBarShowsDebugStripe
         statusItem?.button?.setAccessibilityLabel(BuildFlavor.menuBarAccessibilityLabel)
     }
 

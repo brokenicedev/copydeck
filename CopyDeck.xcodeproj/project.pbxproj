@@ -318,7 +318,7 @@
 			mainGroup = ROOT;
 			packageReferences = (
 				PKG_SPARKLE /* XCRemoteSwiftPackageReference "Sparkle" */,
-				PKG_DECKKIT /* XCLocalSwiftPackageReference "../deckkit" */,
+				PKG_DECKKIT /* XCRemoteSwiftPackageReference "deckkit" */,
 			);
 			productRefGroup = GRP_PRODUCTS /* Products */;
 			projectDirPath = "";
@@ -512,14 +512,15 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		PKG_DECKKIT /* XCLocalSwiftPackageReference "../deckkit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../deckkit;
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
+		PKG_DECKKIT /* XCRemoteSwiftPackageReference "deckkit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/brokenicedev/deckkit";
+			requirement = {
+				kind = branch;
+				branch = main;
+			};
+		};
 		PKG_SPARKLE /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
@@ -533,12 +534,12 @@
 /* Begin XCSwiftPackageProductDependency section */
 		PROD_DECKDESIGN /* DeckDesign */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = PKG_DECKKIT /* XCLocalSwiftPackageReference "../deckkit" */;
+			package = PKG_DECKKIT /* XCRemoteSwiftPackageReference "deckkit" */;
 			productName = DeckDesign;
 		};
 		PROD_DECKLOCALIZATION /* DeckLocalization */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = PKG_DECKKIT /* XCLocalSwiftPackageReference "../deckkit" */;
+			package = PKG_DECKKIT /* XCRemoteSwiftPackageReference "deckkit" */;
 			productName = DeckLocalization;
 		};
 		PROD_SPARKLE /* Sparkle */ = {
