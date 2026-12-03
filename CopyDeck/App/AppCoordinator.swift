@@ -5,6 +5,7 @@ import Foundation
 enum AppCoordinator {
     static weak var appState: AppState?
     static weak var historyPanel: HistoryPanelController?
+    static weak var statusBar: StatusBarController?
     static var globalHotKeyService: GlobalHotKeyService?
 
     /// App che aveva il focus prima di aprire il pannello (es. campo di testo).
@@ -45,6 +46,10 @@ enum AppCoordinator {
 
     static func reloadGlobalHotKeys() {
         globalHotKeyService?.replaceBindings(makeGlobalHotKeyBindings())
+    }
+
+    static func refreshMenuBarIcon() {
+        statusBar?.refreshIcon()
     }
 
     static var pastePanel: HistoryPanelController? { historyPanel }

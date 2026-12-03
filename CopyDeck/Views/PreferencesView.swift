@@ -17,6 +17,7 @@ struct PreferencesView: View {
     @State private var maskSensitive = Preferences.maskSensitiveInList
     @State private var hideFromCapture = Preferences.hidePanelFromScreenCapture
     @State private var showSourceIcons = Preferences.showSourceAppIcons
+    @State private var debugPreviewReleaseMenuBarIcon = Preferences.debugPreviewReleaseMenuBarIcon
     @State private var updateHistoryAfterAction = Preferences.updateHistoryAfterPanelAction
     @State private var rememberSelection = Preferences.rememberPanelSelection
     @State private var pinStarredToTop = Preferences.pinStarredItemsToTop
@@ -138,6 +139,21 @@ struct PreferencesView: View {
                         .foregroundStyle(.red)
                 }
             }
+
+            #if DEBUG
+            Section {
+                Toggle(tr("Preview release menu bar icon"), isOn: $debugPreviewReleaseMenuBarIcon)
+                    .onChange(of: debugPreviewReleaseMenuBarIcon) { _, value in
+                        Preferences.setDebugPreviewReleaseMenuBarIcon(value)
+                        AppCoordinator.refreshMenuBarIcon()
+                    }
+            } header: {
+                Text(tr("Debug"))
+            } footer: {
+                Text(tr("Shows the menu bar icon as in a Release build: template (white/gray), no yellow stripe."))
+                    .font(.caption)
+            }
+            #endif
 
             Section {
                 Stepper(value: $maxHistory, in: 50...10_000, step: 50) {
@@ -289,6 +305,9 @@ struct PreferencesView: View {
         Preferences.setMaskSensitiveInList(maskSensitive)
         Preferences.setHidePanelFromScreenCapture(hideFromCapture)
         Preferences.setShowSourceAppIcons(showSourceIcons)
+        #if DEBUG
+        Preferences.setDebugPreviewReleaseMenuBarIcon(debugPreviewReleaseMenuBarIcon)
+        #endif
         Preferences.setUpdateHistoryAfterPanelAction(updateHistoryAfterAction)
         Preferences.setRememberPanelSelection(rememberSelection)
         Preferences.setPinStarredItemsToTop(pinStarredToTop)

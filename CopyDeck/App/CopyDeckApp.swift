@@ -49,6 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let statusBar = StatusBarController(appState: appState, historyPanel: historyPanel)
         statusBar.install()
         statusBarController = statusBar
+        AppCoordinator.statusBar = statusBar
 
         let hotKeys = GlobalHotKeyService(bindings: AppCoordinator.makeGlobalHotKeyBindings())
         hotKeyService = hotKeys
