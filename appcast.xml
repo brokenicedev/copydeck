@@ -12,6 +12,27 @@
     -->
     <!-- ITEMS -->
     <item>
+      <title>0.3.5</title>
+      <pubDate>Fri, 04 Dec 2026 16:50:35 GMT</pubDate>
+      <sparkle:version>9</sparkle:version>
+      <sparkle:shortVersionString>0.3.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/brokenicedev/copydeck/releases/tag/v0.3.5</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<p>## CopyDeck 0.3.5</p><p>Incolla automatico e pannello cronologia più prevedibile: scegli se chiudere dopo l’incolla o restare nella lista per incollare di nuovo.</p><p>### Miglioramenti</p><p>- **Chiudi il pannello dopo l’incolla** (Impostazioni → Pannello):
+  - **Attivo**: incolla nell’app precedente e chiude il pannello.
+  - **Spento**: incolla comunque, il pannello **resta aperto** (senza chiudersi e riaprirsi) e il **focus torna al pannello** per scorrere o premere di nuovo Invio.
+- L’opzione si applica **subito** quando la modifichi, senza dover chiudere le Impostazioni.
+- Incolla **più rapido** nelle app fuori da JetBrains e altri IDE; piccoli ritardi solo dove servono per PhpStorm e simili.
+- Il **pin** resta dedicato al comportamento quando clicchi altrove (pannello fissato o chiusura al click fuori), separato dalla chiusura dopo l’incolla.</p><p>### Requisiti</p><p>- macOS 14.0 o successivo.
+- Per l’incolla automatico nell’app precedente serve il permesso **Accessibilità** (come nelle versioni precedenti).
+- Aggiornando da 0.3.4, cronologia e preferenze restano invariate.</p>]]></description>
+      <enclosure
+        url="https://github.com/brokenicedev/copydeck/releases/download/v0.3.5/CopyDeck-0.3.5.dmg"
+        length="2692153"
+        type="application/octet-stream"
+        sparkle:edSignature="Wzwvr3WDlEyfsYq3V7ILN1PZHODUK+eDcVHm0PGyi91/AVX/p4PDdT/Ibcuuk5KMbUX5T143oLnRkP/ZT24QAw==" />
+    </item>
+    <item>
       <title>0.3.4</title>
       <pubDate>Fri, 04 Dec 2026 15:54:09 GMT</pubDate>
       <sparkle:version>8</sparkle:version>
