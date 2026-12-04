@@ -8,7 +8,7 @@ enum PasteService {
     private static var suppressNextCapture = false
     private static var deliverInFlight = false
     private static var lastDeliverStartedAt: Date?
-    private static let deliverDebounce: TimeInterval = 0.25
+    private static let deliverDebounce: TimeInterval = 0.12
 
     static func plainText(for record: ClippingRecord) -> String? {
         if let plain = record.plainText, !plain.isEmpty { return plain }
@@ -115,9 +115,8 @@ enum PasteService {
         let isImage = record?.payloadFormat.isImage == true
         let activationTimeout = activationTimeout(for: target, isImage: isImage)
 
-        // Pannello fissato: resta visibile, il focus passa comunque all'app target.
-        let keepPanelOpen = AppCoordinator.appState?.isPanelPinned == true
-        if !keepPanelOpen {
+        let closePanel = Preferences.closePanelAfterPaste
+        if closePanel {
             AppCoordinator.closeAllPanels()
         }
 
@@ -139,7 +138,9 @@ enum PasteService {
         }
 
         let deliverNow: () -> Void = {
-            if !keepPanelOpen { NSApp.hide(nil) }
+            if closePanel {
+                NSApp.hide(nil)
+            }
             let settle = pasteSettleDelay(for: target)
             if settle > 0 {
                 DispatchQueue.main.asyncAfter(deadline: .now() + settle, execute: sendPaste)
@@ -174,7 +175,12 @@ enum PasteService {
                 pollActivation()
             }
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.02, execute: pollActivation)
+        let pollStart = prefersSyntheticKeystrokePaste(target) ? 0.02 : 0
+        if pollStart > 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + pollStart, execute: pollActivation)
+        } else {
+            pollActivation()
+        }
     }
 
     private enum PasteDeliveryResult {
@@ -213,14 +219,14 @@ enum PasteService {
 
     private static func activationTimeout(for target: NSRunningApplication?, isImage: Bool) -> TimeInterval {
         if isImage { return 0.18 }
-        return prefersSyntheticKeystrokePaste(target) ? 0.18 : 0.10
+        return prefersSyntheticKeystrokePaste(target) ? 0.18 : 0.055
     }
 
     private static func pasteSettleDelay(for target: NSRunningApplication?) -> TimeInterval {
         if prefersSyntheticKeystrokePaste(target) {
             return target?.isActive == true ? 0.045 : 0.06
         }
-        return target?.isActive == true ? 0.03 : 0.04
+        return 0
     }
 
     @discardableResult

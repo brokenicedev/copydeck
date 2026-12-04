@@ -52,9 +52,13 @@ final class HistoryPanelController {
         scheduleFocusRetries()
     }
 
+    func refreshPanelDeactivateBehavior() {
+        syncHidesOnDeactivate()
+    }
+
     func close() {
         appState.savePanelSelectionForScope()
-        panel?.hidesOnDeactivate = !appState.isPanelPinned
+        syncHidesOnDeactivate()
         panel?.orderOut(nil)
         removeMonitors()
         openedAt = nil
@@ -98,13 +102,7 @@ final class HistoryPanelController {
         openedAt = Date()
         appState.prepareForKeyboardNavigation()
         installMonitors()
-        // Con Secure Input (campi password) hidesOnDeactivate chiuderebbe subito il pannello.
-        if Preferences.openPanelInPasswordFields,
-           SecureInputProbe.isSecureEventInputEnabled || SecureInputProbe.isPasswordFieldFocused {
-            panel.hidesOnDeactivate = false
-        } else {
-            panel.hidesOnDeactivate = !appState.isPanelPinned
-        }
+        syncHidesOnDeactivate()
         panel.makeKeyAndOrderFront(nil)
         if !deferFocus {
             claimKeyboardFocus()
@@ -149,7 +147,6 @@ final class HistoryPanelController {
         panel.isFloatingPanel = true
         panel.level = .floating
         panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
-        panel.hidesOnDeactivate = !appState.isPanelPinned
         panel.isReleasedWhenClosed = false
         panel.appearance = NSAppearance(named: .darkAqua)
         panel.backgroundColor = NSColor.windowBackgroundColor
@@ -169,7 +166,8 @@ final class HistoryPanelController {
         }
         pinnedObserver = appState.$isPanelPinned
             .receive(on: RunLoop.main)
-            .sink { [weak panel] pinned in panel?.hidesOnDeactivate = !pinned }
+            .sink { [weak self] _ in self?.syncHidesOnDeactivate() }
+        syncHidesOnDeactivate()
         endResizeObserver = NotificationCenter.default.addObserver(
             forName: NSWindow.didEndLiveResizeNotification,
             object: panel,
@@ -202,8 +200,23 @@ final class HistoryPanelController {
     private func claimKeyboardFocus() {
         guard let panel, let hostingView else { return }
         NSApp.activate(ignoringOtherApps: true)
-        panel.makeKeyAndOrderFront(nil)
+        if panel.isVisible {
+            panel.orderFrontRegardless()
+            panel.makeKey()
+        } else {
+            panel.makeKeyAndOrderFront(nil)
+        }
         panel.makeFirstResponder(hostingView)
+    }
+
+    /// Con “Chiudi dopo l’incolla” spento il pannello non deve sparire quando l’app target va in primo piano.
+    private func syncHidesOnDeactivate() {
+        guard let panel else { return }
+        let keepVisible = appState.isPanelPinned
+            || !Preferences.closePanelAfterPaste
+            || (Preferences.openPanelInPasswordFields
+                && (SecureInputProbe.isSecureEventInputEnabled || SecureInputProbe.isPasswordFieldFocused))
+        panel.hidesOnDeactivate = !keepVisible
     }
 
     private func closeIfResignedOutside() {
@@ -324,24 +337,22 @@ final class HistoryPanelController {
     func performPaste(_ clipping: ClippingRecord, plainTextOnly: Bool = false) {
         guard !isPerformingPaste else { return }
         isPerformingPaste = true
-        if Preferences.closePanelAfterPaste {
-            if plainTextOnly {
-                PasteService.writePlainToPasteboard(clipping)
-                PasteService.deliverToTargetApplication(for: clipping) { [weak self] in
-                    self?.isPerformingPaste = false
-                }
-            } else {
-                PasteService.paste(clipping) { [weak self] in
-                    self?.isPerformingPaste = false
-                }
+        let refocusPanelAfter = !Preferences.closePanelAfterPaste
+        if refocusPanelAfter {
+            syncHidesOnDeactivate()
+        }
+        let finish: () -> Void = { [weak self] in
+            guard let self else { return }
+            self.isPerformingPaste = false
+            if refocusPanelAfter {
+                self.claimKeyboardFocus()
             }
+        }
+        if plainTextOnly {
+            PasteService.writePlainToPasteboard(clipping)
+            PasteService.deliverToTargetApplication(for: clipping, completion: finish)
         } else {
-            if plainTextOnly {
-                PasteService.writePlainToPasteboard(clipping)
-            } else {
-                PasteService.writeToPasteboard(clipping)
-            }
-            isPerformingPaste = false
+            PasteService.paste(clipping, completion: finish)
         }
         appState.bumpHistoryAfterPanelUse(clipping.id)
     }

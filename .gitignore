@@ -18,3 +18,4 @@ secrets/
 *.cer
 *.certSigningRequest
 .idea/*
+release-notes-*.md

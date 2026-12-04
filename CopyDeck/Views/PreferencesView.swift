@@ -196,6 +196,7 @@ struct PreferencesView: View {
         Preferences.setRecordingToggleShortcut(recordingShortcut)
         AppCoordinator.reloadGlobalHotKeys()
         AppCoordinator.historyPanel?.refreshScreenCapturePrivacy()
+        AppCoordinator.historyPanel?.refreshPanelDeactivateBehavior()
         SettingsWindowController.refreshScreenCapturePrivacy()
     }
 }
@@ -350,7 +351,13 @@ private struct PreferencesPanelTab: View {
                         title: tr("Close the panel after pasting"),
                         detail: tr("Return to the previous app after you paste")
                     ) {
-                        Toggle("", isOn: $closeAfterPaste).toggleStyle(.switch).labelsHidden()
+                        Toggle("", isOn: $closeAfterPaste)
+                            .toggleStyle(.switch)
+                            .labelsHidden()
+                            .onChange(of: closeAfterPaste) { _, value in
+                                Preferences.setClosePanelAfterPaste(value)
+                                AppCoordinator.historyPanel?.refreshPanelDeactivateBehavior()
+                            }
                     }
                     Divider().padding(.leading, 18)
                     SettingsCheckRow(

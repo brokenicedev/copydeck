@@ -135,23 +135,14 @@ final class AppState: ObservableObject {
             deliver = clipping
         }
 
-        if Preferences.closePanelAfterPaste {
-            if let historyPanel = AppCoordinator.historyPanel {
-                historyPanel.performPaste(deliver, plainTextOnly: plainTextOnly)
-            } else {
-                if plainTextOnly {
-                    PasteService.writePlainToPasteboard(deliver)
-                    PasteService.deliverToTargetApplication(for: deliver)
-                } else {
-                    PasteService.paste(deliver)
-                }
-                promoteAfterPanelAction(clipping.id)
-            }
+        if let historyPanel = AppCoordinator.historyPanel {
+            historyPanel.performPaste(deliver, plainTextOnly: plainTextOnly)
         } else {
             if plainTextOnly {
                 PasteService.writePlainToPasteboard(deliver)
+                PasteService.deliverToTargetApplication(for: deliver)
             } else {
-                PasteService.writeToPasteboard(deliver)
+                PasteService.paste(deliver)
             }
             promoteAfterPanelAction(clipping.id)
         }

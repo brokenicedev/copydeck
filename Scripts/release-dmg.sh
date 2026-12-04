@@ -6,7 +6,8 @@
 #   Certificato "Developer ID Application" del team (Xcode → Settings → Accounts → Manage Certificates)
 #   Chiave Sparkle: ./Scripts/generate-sparkle-keys.sh
 #   Credenziali notarizzazione salvate nel Portachiavi:
-#     xcrun notarytool store-credentials cap-notary --apple-id <email> --team-id 9V7GQ329MP --password <app-specific>
+#     xcrun notarytool store-credentials copydeck-notary --apple-id <email> --team-id 9V7GQ329MP --password <app-specific>
+#     (oppure NOTARY_KEYCHAIN_PROFILE=cap-notary se hai ancora il profilo del vecchio nome)
 #   gh auth login   (solo per --publish)
 #
 # Uso:
@@ -45,7 +46,7 @@ DIST_DIR="$ROOT/dist"
 APP_NAME="CopyDeck.app"
 APPCAST_PATH="$ROOT/appcast.xml"
 GITHUB_REPO="brokenicedev/copydeck"
-NOTARY_PROFILE="${NOTARY_KEYCHAIN_PROFILE:-cap-notary}"
+NOTARY_PROFILE="${NOTARY_KEYCHAIN_PROFILE:-copydeck-notary}"
 SPARKLE_KEY_FILE="${SPARKLE_KEY_FILE:-$ROOT/secrets/sparkle/ed25519-priv.key}"
 
 SKIP_BUILD=0
@@ -111,6 +112,32 @@ if grep -q "<sparkle:version>${BUILD}</sparkle:version>" "$APPCAST_PATH"; then
   echo "La build $BUILD è già in appcast.xml. Esegui prima ./Scripts/bump-version.sh" >&2
   exit 1
 fi
+
+app_has_notary_ticket() {
+  xcrun stapler validate "$1" >/dev/null 2>&1
+}
+
+ensure_notary_credentials() {
+  [[ "$SKIP_NOTARIZE" -eq 1 ]] && return 0
+  [[ -n "$XCODE_APP" ]] && return 0
+  [[ -n "${NOTARY_APPLE_ID:-}" ]] && return 0
+  if [[ "$SKIP_BUILD" -eq 1 || -n "$XCODE_APP" ]] \
+    && [[ -d "$DIST_DIR/$APP_NAME" ]] \
+    && app_has_notary_ticket "$DIST_DIR/$APP_NAME"; then
+    return 0
+  fi
+  if xcrun notarytool store-credentials "$NOTARY_PROFILE" --validate >/dev/null 2>&1; then
+    return 0
+  fi
+  echo "Profilo notarizzazione \"$NOTARY_PROFILE\" non trovato nel Portachiavi." >&2
+  echo "Crea una password specifica per app su https://appleid.apple.com, poi:" >&2
+  echo "  xcrun notarytool store-credentials $NOTARY_PROFILE \\" >&2
+  echo "    --apple-id \"tua-email@example.com\" --team-id $TEAM_ID --password \"xxxx-xxxx-xxxx-xxxx\"" >&2
+  echo "Oppure passa NOTARY_APPLE_ID e NOTARY_PASSWORD, oppure:" >&2
+  echo "  ./Scripts/release-dmg.sh --app /percorso/CopyDeck.app --notes-file … --publish" >&2
+  echo "  (app già notarizzata da Xcode Organizer)" >&2
+  exit 1
+}
 
 notarize() {
   local file="$1"
@@ -206,10 +233,12 @@ make_dmg() {
       echo "→ Firma DMG con \"$identity\""
       codesign --sign "$identity" --timestamp "$DMG_PATH"
     fi
-    # Con --app l'app dentro il DMG è già notarizzata da Xcode: basta il DMG firmato.
-    if [[ -z "$XCODE_APP" ]]; then
+    # Con --app (o app con ticket già stapled) basta il DMG firmato.
+    if [[ -z "$XCODE_APP" ]] && ! app_has_notary_ticket "$DIST_DIR/$APP_NAME"; then
       notarize "$DMG_PATH"
       xcrun stapler staple "$DMG_PATH"
+    elif [[ -z "$XCODE_APP" ]]; then
+      echo "→ App già notarizzata: salto notarizzazione del DMG"
     fi
   fi
 }
@@ -266,6 +295,11 @@ publish() {
 }
 
 echo "CopyDeck $VERSION (build $BUILD)"
+
+if [[ "$SKIP_BUILD" -eq 1 ]]; then
+  [[ -d "$DIST_DIR/$APP_NAME" ]] || { echo "Manca $DIST_DIR/$APP_NAME" >&2; exit 1; }
+fi
+ensure_notary_credentials
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
   build_app
