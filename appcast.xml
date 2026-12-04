@@ -12,6 +12,26 @@
     -->
     <!-- ITEMS -->
     <item>
+      <title>0.3.4</title>
+      <pubDate>Fri, 04 Dec 2026 15:54:09 GMT</pubDate>
+      <sparkle:version>8</sparkle:version>
+      <sparkle:shortVersionString>0.3.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/brokenicedev/copydeck/releases/tag/v0.3.4</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<p>## CopyDeck 0.3.4</p><p>Preferenze rinate a schede, pannello più comodo da usare dalla tastiera e incolla più affidabile (anche in JetBrains).</p><p>### Novità</p><p>- Finestra **Impostazioni** organizzata in schede: **Generale**, **Pannello**, **Cronologia**, **Privacy** e **Aspetto**, allineata al resto della suite Deck.
+- Scheda **Privacy** dedicata (cronologia locale e opzioni correlate).
+- Selettore **lingua** con pillole segmentate; resti sulla scheda che stai modificando senza tornare a Generale.
+- L’app resta **solo nella menu bar**: non compare più nell’icona del Dock dopo aver chiuso le impostazioni.</p><p>### Miglioramenti</p><p>- **Pannello cronologia**: le frecce spostano la selezione nella lista (non nel campo di ricerca); click singolo evidenzia la riga, doppio click incolla.
+- **Incolla** più stabile in PhpStorm e altre app JetBrains, con percorso universale anche fuori dall’IDE.
+- Apertura impostazioni dal **ingranaggio** nel pannello e dalla menu bar corretta su macOS recente (oltre a ⌘,).</p><p>### Requisiti</p><p>- macOS 14.0 o successivo.
+- Se aggiorni da una versione precedente, cronologia e preferenze restano invariate.</p>]]></description>
+      <enclosure
+        url="https://github.com/brokenicedev/copydeck/releases/download/v0.3.4/CopyDeck-0.3.4.dmg"
+        length="2689998"
+        type="application/octet-stream"
+        sparkle:edSignature="VEf1WQQq+JarpABU7cgWaIXVbRywEYpFbZ5pCBcVCyGZMOyKx/6Ac7cXbjUMCw6OtMLWR4mKIRAPuKMQQvmLCA==" />
+    </item>
+    <item>
       <title>0.3.2</title>
       <pubDate>Thu, 03 Dec 2026 17:06:28 GMT</pubDate>
       <sparkle:version>6</sparkle:version>
