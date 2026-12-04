@@ -54,6 +54,7 @@ enum GuideWindowController {
 
     static func close() {
         window?.orderOut(nil)
+        MenuBarAppPolicy.syncAfterWindowChange()
     }
 
     static func updateTitle() {

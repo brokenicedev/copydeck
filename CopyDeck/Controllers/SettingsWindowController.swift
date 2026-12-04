@@ -1,88 +1,84 @@
 import AppKit
 import DeckLocalization
-import SwiftUI
 
 @MainActor
 enum SettingsWindowController {
-    static let windowID = "copydeck.settings"
-
-    private static var window: NSWindow?
-    private static var outsideClickMonitor: Any?
-
     static var isVisible: Bool {
-        window?.isVisible == true
+        settingsWindows.contains { $0.isVisible }
     }
 
     static func show() {
-        AppCoordinator.closeAllPanels()
-        guard let appState = AppCoordinator.appState else { return }
-        let root = PreferencesView()
-            .environmentObject(appState)
-        let hosting = NSHostingController(rootView: root)
-        hosting.sizingOptions = .preferredContentSize
-        if let window {
-            window.contentViewController = hosting
-            window.setContentSize(NSSize(width: 480, height: 640))
-        } else {
-            let newWindow = NSWindow(
-                contentRect: NSRect(x: 0, y: 0, width: 480, height: 640),
-                styleMask: [.titled, .closable, .resizable],
-                backing: .buffered,
-                defer: false
-            )
-            newWindow.title = title
-            newWindow.contentViewController = hosting
-            newWindow.isReleasedWhenClosed = false
-            newWindow.identifier = NSUserInterfaceItemIdentifier(windowID)
-            newWindow.center()
-            if Preferences.hidePanelFromScreenCapture {
-                newWindow.sharingType = .none
-            }
-            window = newWindow
-        }
-        if Preferences.hidePanelFromScreenCapture {
-            window?.sharingType = .none
-        } else {
-            window?.sharingType = .readOnly
-        }
-        NSApp.activate(ignoringOtherApps: true)
-        window?.makeKeyAndOrderFront(nil)
-        installOutsideClickMonitor()
-    }
-
-    private static var title: String {
-        tr("{1} Settings", BuildFlavor.menuBarAccessibilityLabel)
-    }
-
-    /// Aggiorna il titolo dopo un cambio di lingua.
-    static func updateTitle() {
-        window?.title = title
+        SettingsOpener.open()
     }
 
     static func close() {
-        window?.orderOut(nil)
-        removeOutsideClickMonitor()
+        for window in settingsWindows where window.isVisible {
+            window.orderOut(nil)
+        }
+        MenuBarAppPolicy.syncAfterWindowChange()
     }
 
-    private static func installOutsideClickMonitor() {
-        removeOutsideClickMonitor()
-        outsideClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown) { _ in
-            Task { @MainActor in closeIfClickOutside() }
+    static func updateTitle() {
+        applyScreenCapturePrivacy()
+    }
+
+    static func refreshScreenCapturePrivacy() {
+        applyScreenCapturePrivacy()
+    }
+
+    static func handleSettingsPresented() {
+        applyScreenCapturePrivacy()
+        installDockPolicyObserversOnSettingsWindows()
+        for window in settingsWindows where window.isVisible {
+            window.makeKeyAndOrderFront(nil)
         }
     }
 
-    private static func removeOutsideClickMonitor() {
-        if let outsideClickMonitor {
-            NSEvent.removeMonitor(outsideClickMonitor)
-            self.outsideClickMonitor = nil
+    static func isManagedSettingsWindow(_ window: NSWindow) -> Bool {
+        isSettingsWindow(window)
+    }
+
+    private static var dockPolicyObservers = Set<ObjectIdentifier>()
+    private static var settingsCloseObservers: [ObjectIdentifier: NSObjectProtocol] = [:]
+
+    private static var settingsWindows: [NSWindow] {
+        NSApp.windows.filter(isSettingsWindow)
+    }
+
+    private static func installDockPolicyObserversOnSettingsWindows() {
+        for window in settingsWindows {
+            let key = ObjectIdentifier(window)
+            guard !dockPolicyObservers.contains(key) else { continue }
+            dockPolicyObservers.insert(key)
+            settingsCloseObservers[key] = NotificationCenter.default.addObserver(
+                forName: NSWindow.willCloseNotification,
+                object: window,
+                queue: .main
+            ) { _ in
+                Task { @MainActor in
+                    MenuBarAppPolicy.scheduleReapply()
+                }
+            }
         }
     }
 
-    private static func closeIfClickOutside() {
-        guard let window, window.isVisible else { return }
-        let mouse = NSEvent.mouseLocation
-        if !window.frame.contains(mouse) {
-            close()
+    private static func isSettingsWindow(_ window: NSWindow) -> Bool {
+        let id = window.identifier?.rawValue ?? ""
+        if id == SettingsBridgeWindow.identifier { return false }
+        if id.localizedCaseInsensitiveContains("settings") { return true }
+        let localized = tr("{1} Settings", BuildFlavor.menuBarAccessibilityLabel)
+        if window.title == localized { return true }
+        if window.title.localizedCaseInsensitiveContains("settings")
+            || window.title.localizedCaseInsensitiveContains("impostazioni") {
+            return window.styleMask.contains(.titled) && window.canBecomeMain
+        }
+        return false
+    }
+
+    private static func applyScreenCapturePrivacy() {
+        let sharing: NSWindow.SharingType = Preferences.hidePanelFromScreenCapture ? .none : .readOnly
+        for window in settingsWindows {
+            window.sharingType = sharing
         }
     }
 }

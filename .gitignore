@@ -17,4 +17,4 @@ secrets/
 *.p12
 *.cer
 *.certSigningRequest
-.idea
+.idea/*

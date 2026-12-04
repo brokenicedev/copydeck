@@ -48,6 +48,9 @@ struct ClipboardPickerView: View {
             appState.selectNextClipping()
             return .handled
         }
+        .onChange(of: appState.listKeyboardNavigationEpoch) { _, _ in
+            searchFocused = false
+        }
         .alert(tr("Clear group?"), isPresented: $showClearGroupConfirm) {
             Button(tr("Cancel"), role: .cancel) {}
             Button(tr("Clear"), role: .destructive) {
@@ -201,13 +204,14 @@ struct ClipboardPickerView: View {
                             .padding(.vertical, 4)
                             .background(rowBackground(for: clipping))
                             .contentShape(Rectangle())
-                            .simultaneousGesture(
+                            .highPriorityGesture(
                                 TapGesture(count: 2).onEnded {
                                     appState.paste(clipping)
                                 }
                             )
                             .onTapGesture(count: 1) {
                                 appState.selectClipping(clipping.id)
+                                AppCoordinator.historyPanel?.reclaimPanelKeyboardFocus()
                             }
                             .contextMenu {
                                 Button(tr("Paste")) { appState.paste(clipping) }
@@ -358,7 +362,7 @@ private struct ClippingRow: View {
                         .font(.system(size: 13))
                         .lineSpacing(3)
                         .multilineTextAlignment(.leading)
-                        .textSelection(.enabled)
+                        .textSelection(.disabled)
                         .fixedSize(horizontal: false, vertical: true)
                         .lineLimit(8)
                 } else {
@@ -366,7 +370,7 @@ private struct ClippingRow: View {
                         .font(.system(size: 13))
                         .lineSpacing(3)
                         .multilineTextAlignment(.leading)
-                        .textSelection(.enabled)
+                        .textSelection(.disabled)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

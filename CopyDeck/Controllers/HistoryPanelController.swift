@@ -194,6 +194,11 @@ final class HistoryPanelController {
         syncPanelMetrics(to: HistoryPanelMetrics.contentSize)
     }
 
+    /// Ripristina il focus sul contenitore SwiftUI (dopo click sulla lista).
+    func reclaimPanelKeyboardFocus() {
+        claimKeyboardFocus()
+    }
+
     private func claimKeyboardFocus() {
         guard let panel, let hostingView else { return }
         NSApp.activate(ignoringOtherApps: true)

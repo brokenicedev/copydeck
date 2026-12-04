@@ -113,8 +113,7 @@ enum PasteService {
 
         let target = PasteTargetTracker.resolvedTarget()
         let isImage = record?.payloadFormat.isImage == true
-        // Timeout breve: poll finché l’app target è attiva, poi Invio/⌘V senza attesa fissa lunga.
-        let activationTimeout: TimeInterval = isImage ? 0.18 : 0.10
+        let activationTimeout = activationTimeout(for: target, isImage: isImage)
 
         // Pannello fissato: resta visibile, il focus passa comunque all'app target.
         let keepPanelOpen = AppCoordinator.appState?.isPanelPinned == true
@@ -128,7 +127,7 @@ enum PasteService {
         }
 
         let sendPaste: () -> Void = {
-            switch performPasteIntoTarget() {
+            switch performPasteIntoTarget(for: target) {
             case .success:
                 break
             case .missingAccessibility:
@@ -141,7 +140,12 @@ enum PasteService {
 
         let deliverNow: () -> Void = {
             if !keepPanelOpen { NSApp.hide(nil) }
-            sendPaste()
+            let settle = pasteSettleDelay(for: target)
+            if settle > 0 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + settle, execute: sendPaste)
+            } else {
+                sendPaste()
+            }
         }
 
         guard let target else {
@@ -179,32 +183,59 @@ enum PasteService {
         case failed
     }
 
-    /// Un solo incolla: AX Paste se possibile, altrimenti un ⌘V simulato (mai entrambi).
     @MainActor
-    private static func performPasteIntoTarget() -> PasteDeliveryResult {
+    private static func performPasteIntoTarget(for target: NSRunningApplication?) -> PasteDeliveryResult {
         guard AccessibilityAuthorization.isTrusted else {
             return .missingAccessibility
         }
 
+        // Dopo chiusura pannello, AXPaste spesso “riesce” senza incollare (JetBrains e altre app).
+        if deliverPasteViaKeystroke() {
+            return .success
+        }
         if AccessibilityPaste.pasteIntoFocusedElement() {
             return .success
         }
-
-        simulateCommandV()
-        return .success
+        return .failed
     }
 
-    private static func simulateCommandV() {
+    private static func deliverPasteViaKeystroke() -> Bool {
+        AccessibilityPaste.pasteViaSystemEventsKeystroke() || simulateCommandV()
+    }
+
+    private static func prefersSyntheticKeystrokePaste(_ app: NSRunningApplication?) -> Bool {
+        guard let id = app?.bundleIdentifier else { return false }
+        if id.hasPrefix("com.jetbrains.") { return true }
+        if id == "com.apple.dt.Xcode" { return true }
+        if id.hasPrefix("com.microsoft.VSCode") { return true }
+        return false
+    }
+
+    private static func activationTimeout(for target: NSRunningApplication?, isImage: Bool) -> TimeInterval {
+        if isImage { return 0.18 }
+        return prefersSyntheticKeystrokePaste(target) ? 0.18 : 0.10
+    }
+
+    private static func pasteSettleDelay(for target: NSRunningApplication?) -> TimeInterval {
+        if prefersSyntheticKeystrokePaste(target) {
+            return target?.isActive == true ? 0.045 : 0.06
+        }
+        return target?.isActive == true ? 0.03 : 0.04
+    }
+
+    @discardableResult
+    private static func simulateCommandV() -> Bool {
         let keyCode = CGKeyCode(kVK_ANSI_V)
         let source = CGEventSource(stateID: .hidSystemState)
         guard let keyDown = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: true),
               let keyUp = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: false) else {
-            return
+            return false
         }
         keyDown.flags = .maskCommand
         keyUp.flags = .maskCommand
         keyDown.post(tap: .cgAnnotatedSessionEventTap)
         keyUp.post(tap: .cgAnnotatedSessionEventTap)
+        return true
     }
 
     static var shouldSuppressCapture: Bool { suppressNextCapture }

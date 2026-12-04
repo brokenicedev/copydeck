@@ -3,15 +3,14 @@ import DeckLocalization
 import SwiftUI
 
 struct ShortcutRecorderField: View {
-    let label: String
+    var title: String
+    var detail: String
     @Binding var shortcut: KeyboardShortcut
     @State private var isRecording = false
     @State private var recorder = ShortcutCaptureSession()
 
     var body: some View {
-        HStack {
-            Text(label)
-            Spacer()
+        SettingsCheckRow(title: title, detail: detail) {
             Button {
                 if isRecording {
                     stopRecording(apply: false)

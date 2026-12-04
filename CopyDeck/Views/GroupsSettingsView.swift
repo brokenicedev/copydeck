@@ -1,3 +1,4 @@
+import DeckDesign
 import DeckLocalization
 import SwiftUI
 
@@ -11,70 +12,78 @@ struct GroupsSettingsView: View {
     private let colorChoices = ClipboardGroup.defaultPalette
 
     var body: some View {
-        Section {
-            VStack(alignment: .leading, spacing: 12) {
-                Text(tr("Create a group"))
-                    .font(.headline)
+        VStack(alignment: .leading, spacing: 8) {
+            SectionCard(tr("Groups")) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(tr("Create a group"))
+                        .font(.callout.weight(.semibold))
+                        .padding(.horizontal, 18)
+                        .padding(.top, 10)
 
-                TextField(tr("Name (e.g. Work, Code…)"), text: $draftName)
-                    .textFieldStyle(.roundedBorder)
-                    .onSubmit { addGroup() }
+                    TextField(tr("Name (e.g. Work, Code…)"), text: $draftName)
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit { addGroup() }
+                        .padding(.horizontal, 18)
 
-                HStack(spacing: 8) {
-                    Text(tr("Color"))
-                        .foregroundStyle(.secondary)
-                    ForEach(colorChoices.indices, id: \.self) { index in
-                        let hex = colorChoices[index]
-                        Circle()
-                            .fill(Color(hex: hex) ?? .accentColor)
-                            .frame(width: 22, height: 22)
-                            .overlay(
-                                Circle()
-                                    .strokeBorder(
-                                        draftColorIndex == index ? Color.primary : Color.clear,
-                                        lineWidth: 2
-                                    )
-                            )
-                            .onTapGesture { draftColorIndex = index }
+                    HStack(spacing: 8) {
+                        Text(tr("Color"))
+                            .foregroundStyle(.secondary)
+                        ForEach(colorChoices.indices, id: \.self) { index in
+                            let hex = colorChoices[index]
+                            Circle()
+                                .fill(Color(hex: hex) ?? .accentColor)
+                                .frame(width: 22, height: 22)
+                                .overlay(
+                                    Circle()
+                                        .strokeBorder(
+                                            draftColorIndex == index ? Color.primary : Color.clear,
+                                            lineWidth: 2
+                                        )
+                                )
+                                .onTapGesture { draftColorIndex = index }
+                        }
+                    }
+                    .padding(.horizontal, 18)
+
+                    Button(tr("Create group")) {
+                        addGroup()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .padding(.horizontal, 18)
+
+                    if let successMessage {
+                        Text(successMessage)
+                            .font(.caption)
+                            .foregroundStyle(.green)
+                            .padding(.horizontal, 18)
+                    }
+                    if let errorMessage {
+                        Text(errorMessage)
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                            .padding(.horizontal, 18)
+                    }
+
+                    if !appState.sortedGroups.isEmpty {
+                        Divider().padding(.leading, 18)
+                        List {
+                            ForEach(appState.sortedGroups) { group in
+                                GroupEditorRow(group: group)
+                            }
+                            .onDelete(perform: deleteGroups)
+                            .onMove(perform: moveGroups)
+                        }
+                        .listStyle(.plain)
+                        .frame(minHeight: CGFloat(appState.sortedGroups.count) * 36 + 8)
+                        .padding(.horizontal, 12)
                     }
                 }
-
-                Button(tr("Create group")) {
-                    addGroup()
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-
-                if let successMessage {
-                    Text(successMessage)
-                        .font(.caption)
-                        .foregroundStyle(.green)
-                }
-                if let errorMessage {
-                    Text(errorMessage)
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                }
+                .padding(.bottom, 8)
             }
-            .padding(.vertical, 4)
-
-            if !appState.sortedGroups.isEmpty {
-                Divider()
-                List {
-                    ForEach(appState.sortedGroups) { group in
-                        GroupEditorRow(group: group)
-                    }
-                    .onDelete(perform: deleteGroups)
-                    .onMove(perform: moveGroups)
-                }
-                .listStyle(.plain)
-                .frame(minHeight: CGFloat(appState.sortedGroups.count) * 36 + 8)
-            }
-        } header: {
-            Text(tr("Groups"))
-        } footer: {
-            Text(tr("Top to bottom order = ⌘1, ⌘2, … (max 9). Drag to reorder; delete with a swipe or the Delete key."))
-                .font(.caption)
+            settingsSectionFooter(
+                tr("Top to bottom order = ⌘1, ⌘2, … (max 9). Drag to reorder; delete with a swipe or the Delete key.")
+            )
         }
     }
 

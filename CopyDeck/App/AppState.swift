@@ -11,6 +11,8 @@ final class AppState: ObservableObject {
     @Published var searchQuery = ""
     @Published var activeScope: HistoryScope = .general
     @Published var selectedClippingID: UUID?
+    /// Incrementato alla navigazione tastiera nella lista (rilascia il focus su Search).
+    @Published private(set) var listKeyboardNavigationEpoch = 0
     @Published var isPanelPinned = Preferences.isPanelPinned {
         didSet { Preferences.setPanelPinned(isPanelPinned) }
     }
@@ -206,7 +208,12 @@ final class AppState: ObservableObject {
         selectedClippingID = id
     }
 
+    private func noteListKeyboardNavigation() {
+        listKeyboardNavigationEpoch += 1
+    }
+
     func selectNextClipping() {
+        noteListKeyboardNavigation()
         let items = filteredClippings
         guard !items.isEmpty else {
             selectedClippingID = nil
@@ -222,6 +229,7 @@ final class AppState: ObservableObject {
     }
 
     func selectPreviousClipping() {
+        noteListKeyboardNavigation()
         let items = filteredClippings
         guard !items.isEmpty else {
             selectedClippingID = nil

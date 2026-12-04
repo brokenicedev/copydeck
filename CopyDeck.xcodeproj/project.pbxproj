@@ -60,6 +60,9 @@
 		B052 /* CopyDeckHelpCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F051 /* CopyDeckHelpCommands.swift */; };
 		B053 /* CopyDeckGuideContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F052 /* CopyDeckGuideContent.swift */; };
 		B054 /* CopyDeckSettingsCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F053 /* CopyDeckSettingsCommands.swift */; };
+		B055 /* SettingsControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F054 /* SettingsControls.swift */; };
+		B056 /* MenuBarAppPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F055 /* MenuBarAppPolicy.swift */; };
+		B057 /* SettingsOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = F056 /* SettingsOpener.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -115,6 +118,9 @@
 		F051 /* CopyDeckHelpCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyDeckHelpCommands.swift; sourceTree = "<group>"; };
 		F052 /* CopyDeckGuideContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyDeckGuideContent.swift; sourceTree = "<group>"; };
 		F053 /* CopyDeckSettingsCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyDeckSettingsCommands.swift; sourceTree = "<group>"; };
+		F054 /* SettingsControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsControls.swift; sourceTree = "<group>"; };
+		F055 /* MenuBarAppPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarAppPolicy.swift; sourceTree = "<group>"; };
+		F056 /* SettingsOpener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsOpener.swift; sourceTree = "<group>"; };
 		PROD /* CopyDeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CopyDeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -238,6 +244,8 @@
 				F034 /* MenuBarIconFactory.swift */,
 				F035 /* HexColorParsing.swift */,
 				F019 /* HistoryPanelMetrics.swift */,
+				F055 /* MenuBarAppPolicy.swift */,
+				F056 /* SettingsOpener.swift */,
 				F040 /* SensitiveContentHeuristics.swift */,
 				F041 /* SourceApplication.swift */,
 				F042 /* ClippingRecord+Display.swift */,
@@ -250,6 +258,7 @@
 			children = (
 				F008 /* HistoryView.swift */,
 				F009 /* PreferencesView.swift */,
+				F054 /* SettingsControls.swift */,
 				F017 /* ClipboardPickerView.swift */,
 				F021 /* ClippingThumbnail.swift */,
 				F024 /* GroupsSettingsView.swift */,
@@ -394,6 +403,9 @@
 				B052 /* CopyDeckHelpCommands.swift in Sources */,
 				B053 /* CopyDeckGuideContent.swift in Sources */,
 				B054 /* CopyDeckSettingsCommands.swift in Sources */,
+				B055 /* SettingsControls.swift in Sources */,
+				B056 /* MenuBarAppPolicy.swift in Sources */,
+				B057 /* SettingsOpener.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -430,7 +442,7 @@
 				CODE_SIGN_ENTITLEMENTS = CopyDeck/CopyDeck.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 9V7GQ329MP;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -440,7 +452,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.3.2;
+				MARKETING_VERSION = 0.3.4;
 				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.copydeck;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -472,7 +484,7 @@
 				CODE_SIGN_ENTITLEMENTS = CopyDeck/CopyDeck.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 9V7GQ329MP;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -481,7 +493,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.3.2;
+				MARKETING_VERSION = 0.3.4;
 				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.copydeck;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

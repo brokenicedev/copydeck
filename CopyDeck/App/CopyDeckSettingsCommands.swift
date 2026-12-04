@@ -1,14 +1,6 @@
-import DeckLocalization
 import SwiftUI
 
-/// Route ⌘, and the app Settings menu item to `SettingsWindowController`, not the empty `Settings` scene.
+/// Impostazioni: gestite dalla scena SwiftUI `Settings` (⌘, come AgentDeck).
 struct CopyDeckSettingsCommands: Commands {
-    var body: some Commands {
-        CommandGroup(replacing: .appSettings) {
-            Button(tr("Settings…")) {
-                SettingsWindowController.show()
-            }
-            .keyboardShortcut(",", modifiers: .command)
-        }
-    }
+    var body: some Commands { EmptyCommands() }
 }

@@ -1,4 +1,5 @@
 import AppKit
+import DeckDesign
 import DeckLocalization
 import SwiftUI
 
@@ -14,44 +15,57 @@ struct IgnoredAppsSettingsView: View {
     private var ignored: Set<String> { Preferences.ignoredBundleIDs }
 
     var body: some View {
-        Section {
-            if bundleIDs.isEmpty {
-                Text(tr("No apps in history yet. Copy something from Chrome, Safari, etc."))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else {
-                let ignoredOnList = bundleIDs.filter { ignored.contains($0) }
-                if !ignoredOnList.isEmpty {
-                    Text(tr("{1} ignored", String(ignoredOnList.count)))
+        VStack(alignment: .leading, spacing: 8) {
+            SectionCard(tr("Ignored apps")) {
+                if bundleIDs.isEmpty {
+                    Text(tr("No apps in history yet. Copy something from Chrome, Safari, etc."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                }
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                } else {
+                    let ignoredOnList = bundleIDs.filter { ignored.contains($0) }
+                    if !ignoredOnList.isEmpty {
+                        Text(tr("{1} ignored", String(ignoredOnList.count)))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 18)
+                            .padding(.top, 8)
+                    }
 
-                ForEach(bundleIDs.prefix(previewAppLimit), id: \.self) { bundleID in
-                    IgnoredAppRow(
-                        bundleID: bundleID,
-                        compact: true,
-                        isIgnored: ignored.contains(bundleID),
-                        onToggle: { enabled in toggle(bundleID, ignored: enabled) },
-                        onPurge: { promptPurge(bundleID) }
-                    )
-                }
+                    ForEach(bundleIDs.prefix(previewAppLimit), id: \.self) { bundleID in
+                        IgnoredAppRow(
+                            bundleID: bundleID,
+                            compact: true,
+                            isIgnored: ignored.contains(bundleID),
+                            onToggle: { enabled in toggle(bundleID, ignored: enabled) },
+                            onPurge: { promptPurge(bundleID) }
+                        )
+                        if bundleID != bundleIDs.prefix(previewAppLimit).last {
+                            Divider().padding(.leading, 18)
+                        }
+                    }
 
-                if bundleIDs.count > previewAppLimit {
-                    Button(tr("Manage all apps ({1})…", String(bundleIDs.count))) {
-                        showFullList = true
+                    if bundleIDs.count > previewAppLimit {
+                        Divider().padding(.leading, 18)
+                        Button(tr("Manage all apps ({1})…", String(bundleIDs.count))) {
+                            showFullList = true
+                        }
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 8)
                     }
                 }
-            }
 
-            Button(tr("Add running app…")) {
-                pickRunningApp()
+                Divider().padding(.leading, 18)
+                Button(tr("Add running app…")) {
+                    pickRunningApp()
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 10)
             }
-        } header: {
-            Text(tr("Ignored apps"))
-        } footer: {
-            Text(tr("{1} won’t record copies made while that app is in front. You can also delete items already saved.", AppIdentity.name))
-                .font(.caption)
+            settingsSectionFooter(
+                tr("{1} won’t record copies made while that app is in front. You can also delete items already saved.", AppIdentity.name)
+            )
         }
         .onAppear { reloadBundleIDs() }
         .sheet(isPresented: $showFullList) {
